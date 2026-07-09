@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio PIMK2082R - Ahmad Nabil</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- KaTeX for Math Formulas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .font-jawi { font-family: 'Noto Naskh Arabic', serif; line-height: 2.2; font-size: 1.25rem; }
+        
+        /* Transitions */
+        .tab-content, .report-content { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .tab-content.active, .report-content.active { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Aesthetics */
+        .glass-header {
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.98), rgba(2, 44, 34, 0.95));
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .report-nav-btn.active {
+            background-color: #ecfdf5;
+            color: #047857;
+            border-left: 4px solid #10b981;
+            font-weight: 700;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Table Styles for Reports */
+        .styled-table th { background-color: #f1f5f9; color: #334155; font-weight: 700; text-transform: uppercase; font-size: 0.7rem; padding: 0.75rem; border-bottom: 2px solid #e2e8f0; }
+        .styled-table td { padding: 0.75rem; border-bottom: 1px solid #f1f5f9; font-size: 0.8rem; color: #475569; vertical-align: top; }
+        .styled-table tr:hover td { background-color: #f8fafc; }
+        
+        .lang-jawi { display: none; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased h-screen flex flex-col overflow-hidden selection:bg-emerald-200 selection:text-emerald-900">
+
+    <nav class="glass-header text-white sticky top-0 z-50 shadow-xl shrink-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-3">
+                    <div class="bg-gradient-to-br from-amber-300 to-amber-500 text-emerald-950 p-2.5 rounded-xl font-bold shadow-sm">
+                        <i class="fa-solid fa-book-quran"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-extrabold text-sm sm:text-lg leading-tight tracking-wide text-white">PORTFOLIO PIMK2082R</h1>
+                        <p class="text-[10px] sm:text-xs text-emerald-300 font-medium">Pentaksiran Pendidikan Islam</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="langToggleBtn" onclick="toggleLanguage()" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-2 backdrop-blur-sm">
+                        <i class="fa-solid fa-language"></i> <span id="langText">Mod Jawi</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Tab Buttons -->
+            <div class="flex space-x-1 sm:space-x-2 overflow-x-auto pb-0 custom-scrollbar hide-scrollbar pt-1">
+                <button onclick="openTab('profil')" id="btn-profil" class="tab-btn px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm transition-all bg-slate-50 text-emerald-900 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] relative top-[1px]">
+                    <i class="fa-solid fa-user-graduate mr-1"></i> Profil
+                </button>
+                <button onclick="openTab('jsu')" id="btn-jsu" class="tab-btn px-4 py-2.5 rounded-t-xl font-medium text-xs sm:text-sm transition-all text-emerald-100 hover:text-white hover:bg-white/5 relative top-[1px]">
+                    <i class="fa-solid fa-table-list mr-1"></i> JSU
+                </button>
+                <button onclick="openTab('instrumen')" id="btn-instrumen" class="tab-btn px-4 py-2.5 rounded-t-xl font-medium text-xs sm:text-sm transition-all text-emerald-100 hover:text-white hover:bg-white/5 relative top-[1px]">
+                    <i class="fa-solid fa-file-pen mr-1"></i> Instrumen
+                </button>
+                <button onclick="openTab('skema')" id="btn-skema" class="tab-btn px-4 py-2.5 rounded-t-xl font-medium text-xs sm:text-sm transition-all text-emerald-100 hover:text-white hover:bg-white/5 relative top-[1px]">
+                    <i class="fa-solid fa-check-double mr-1"></i> Skema Ringkas
+                </button>
+                <button onclick="openTab('laporan')" id="btn-laporan" class="tab-btn px-4 py-2.5 rounded-t-xl font-medium text-xs sm:text-sm transition-all text-amber-200 hover:text-amber-100 hover:bg-white/5 relative top-[1px]">
+                    <i class="fa-solid fa-chart-pie mr-1"></i> Analisis & Laporan
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto bg-slate-50 p-4 sm:p-6 lg:p-8">
+        <div class="max-w-7xl mx-auto space-y-6">
+
+            <section id="profil" class="tab-content active space-y-6">
+                <!-- Biodata -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition">
+                    <div class="flex flex-col sm:flex-row items-start gap-6">
+                        <!-- Gambar Profil -->
+                        <div class="w-32 h-32 rounded-full overflow-hidden shadow-inner border-4 border-emerald-300 shrink-0 mx-auto sm:mx-0">
+                            <img src="nabil.jpeg" alt="Profil Pembentang" class="w-full h-full object-cover">
+                        </div>
+                        <!-- Maklumat Profil -->
+                        <div class="flex-1 w-full">
+                            <h2 class="font-black text-2xl text-slate-800 text-center sm:text-left">Ahmad Nabil Bin Abdul Mutalib</h2>
+                            <p class="text-sm font-bold text-emerald-600 mb-4 text-center sm:text-left">IPG Kampus Rajang</p>
+                            <div class="space-y-3 text-sm border-t border-slate-100 pt-4">
+                                <div class="flex justify-between items-center bg-slate-50 p-2.5 rounded-lg border border-slate-100"><span class="text-slate-500 font-medium text-xs uppercase tracking-wider">Angka Giliran</span> <span class="font-bold text-slate-800">D25030772</span></div>
+                                <div class="flex justify-between items-center bg-slate-50 p-2.5 rounded-lg border border-slate-100"><span class="text-slate-500 font-medium text-xs uppercase tracking-wider">No. K/P</span> <span class="font-bold text-slate-800">2025032390021</span></div>
+                                <div class="flex justify-between items-center bg-emerald-50 p-2.5 rounded-lg border border-emerald-100"><span class="text-emerald-700 font-medium text-xs uppercase tracking-wider">Kod Kursus</span> <span class="font-black text-emerald-800 bg-emerald-200 px-2 py-0.5 rounded">PIMK2082R</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Maklumat DSKP -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="p-2 bg-amber-100 rounded-lg text-amber-600"><i class="fa-solid fa-book-open"></i></div>
+                        <h3 class="font-black text-slate-800 text-lg">Maklumat Subjek (Tahun 4)</h3>
+                    </div>
+                    <div class="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-100 p-5 rounded-xl mb-5 shadow-sm">
+                        <div class="flex justify-between items-start mb-2">
+                            <p class="text-xs font-bold text-emerald-700 bg-emerald-200/50 px-2 py-1 rounded uppercase tracking-widest">Bidang: Adab</p>
+                            <span class="text-emerald-400 text-xl"><i class="fa-solid fa-leaf"></i></span>
+                        </div>
+                        <h4 class="font-extrabold text-emerald-950 text-xl mt-1 mb-2">Tutuplah Auratmu</h4>
+                        <p class="text-sm text-emerald-800/90 leading-relaxed"><strong class="text-emerald-900">Standard Kandungan (6.1):</strong> Merumuskan adab berpakaian yang menepati syarak dan mengamalkannya secara beradab dan istiqamah.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-800 border-b border-slate-100 pb-2 mb-3 flex items-center gap-2"><i class="fa-solid fa-list-check text-slate-400"></i> Standard Pembelajaran (SP):</h4>
+                        <ul class="text-xs sm:text-sm text-slate-600 space-y-2.5">
+                            <li class="flex items-start gap-2"><span class="font-black text-emerald-600 shrink-0">6.1.1</span> <span>Menyatakan maksud dan hukum menutup aurat.</span></li>
+                            <li class="flex items-start gap-2"><span class="font-black text-emerald-600 shrink-0">6.1.2</span> <span>Menerangkan hukum menutup aurat berdasarkan dalil naqli serta terjemahannya.</span></li>
+                            <li class="flex items-start gap-2"><span class="font-black text-emerald-600 shrink-0">6.1.3</span> <span>Menjelaskan adab dan ciri-ciri berpakaian yang menepati syarak.</span></li>
+                            <li class="flex items-start gap-2"><span class="font-black text-emerald-600 shrink-0">6.1.4</span> <span>Menghafaz doa berpakaian dan mengamalkannya.</span></li>
+                            <li class="flex items-start gap-2"><span class="font-black text-emerald-600 shrink-0">6.1.5</span> <span>Mengaplikasikan adab berpakaian yang menepati syarat.</span></li>
+                            <li class="flex items-start gap-2"><span class="font-black text-emerald-600 shrink-0">6.1.6</span> <span>Merumuskan adab berpakaian yang menepati syarak.</span></li>
+                            <li class="flex items-start gap-2"><span class="font-black text-emerald-600 shrink-0">6.1.7</span> <span>Menjaga adab berpakaian dengan mencontohi sunnah Rasulullah dalam kehidupan.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="jsu" class="tab-content space-y-6">
+                <!-- Pengenalan JSU -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2 bg-indigo-100 rounded-lg text-indigo-600"><i class="fa-solid fa-border-all"></i></div>
+                        <h2 class="font-black text-slate-800 text-xl">Jadual Spesifikasi Ujian (JSU)</h2>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-6 bg-slate-50 p-3 rounded-lg border border-slate-100">Wajaran pengajaran diselaraskan kepada <strong>2 Jam (120 minit)</strong> untuk menghasilkan <strong>16 item soalan</strong> dengan wajaran markah penuh <strong>35 Markah</strong>.</p>
+ 
+                    <!-- PANDUAN AKADEMIK JSU BARU -->
+                    <div class="mb-10 p-6 bg-white rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-center mb-10">
+                            <h3 class="font-black text-indigo-900 text-lg">PANDUAN AKADEMIK: PEMBINAAN JADUAL SPESIFIKASI UJIAN (JSU)</h3>
+                            <p class="text-xs font-medium text-indigo-600">Edisi Khas: Adaptasi Instrumen 16 Item Berdasarkan Nisbah Kesukaran</p>
+                        </div>
+
+                        <div class="space-y-12">
+                            <!-- Pengenalan -->
+                            <div class="text-center max-w-3xl mx-auto">
+                                <h4 class="font-bold text-slate-800 text-sm uppercase tracking-widest mb-2 flex items-center justify-center gap-2"><i class="fa-solid fa-compass-drafting text-indigo-400"></i> 1.0 PENGENALAN</h4>
+                                <p class="text-sm leading-relaxed text-slate-600">Jadual Spesifikasi Ujian (JSU) ialah cetak biru (blueprint) yang menghubungkan kandungan sukatan pelajaran dengan aras kemahiran kognitif. Ia berfungsi sebagai kompas saintifik untuk menjamin instrumen penilaian yang dibina memiliki <strong class="text-slate-800">kesahan, kebolehpercayaan, dan mutu akademik</strong> yang tinggi.</p>
+                            </div>
+
+                            <!-- Tujuan & Kepentingan -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div class="bg-slate-50 p-6 rounded-xl border border-slate-100">
+                                    <h4 class="font-bold text-slate-800 text-sm uppercase tracking-widest mb-4 flex items-center gap-2"><i class="fa-solid fa-bullseye text-indigo-400"></i> 2.0 TUJUAN JSU</h4>
+                                    <ul class="text-sm space-y-3 text-slate-600">
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-check-circle text-emerald-500 mt-1"></i> <span><strong class="text-slate-800">Kualiti & Adil:</strong> Elak soalan "tangkap muat" yang menguji hafalan.</span></li>
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-check-circle text-emerald-500 mt-1"></i> <span><strong class="text-slate-800">Kesahan Kandungan:</strong> Pastikan ujian mewakili sukatan pelajaran.</span></li>
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-check-circle text-emerald-500 mt-1"></i> <span><strong class="text-slate-800">Keseimbangan:</strong> Rancang format dan taburan item secara seimbang.</span></li>
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-check-circle text-emerald-500 mt-1"></i> <span><strong class="text-slate-800">Standardisasi:</strong> Kekalkan aras kesukaran ujian yang tekal.</span></li>
+                                    </ul>
+                                </div>
+                                <div class="bg-slate-50 p-6 rounded-xl border border-slate-100">
+                                    <h4 class="font-bold text-slate-800 text-sm uppercase tracking-widest mb-4 flex items-center gap-2"><i class="fa-solid fa-star text-indigo-400"></i> 3.0 KEPENTINGAN JSU</h4>
+                                    <ul class="text-sm space-y-3 text-slate-600">
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-shield-halved text-emerald-500 mt-1"></i> <span><strong class="text-slate-800">Elak Bias Guru:</strong> Paksa gubal soalan ikut data, bukan topik kegemaran.</span></li>
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-scale-balanced text-emerald-500 mt-1"></i> <span><strong class="text-slate-800">Seimbangkan Aras:</strong> Elak lambakan soalan terlalu mudah atau sukar.</span></li>
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-trophy text-emerald-500 mt-1"></i> <span><strong class="text-slate-800">Perbandingan Adil:</strong> Boleh banding pencapaian murid merentasi ujian.</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Langkah Sistematik -->
+                            <div class="relative">
+                                <h4 class="font-bold text-slate-800 text-sm uppercase tracking-widest mb-8 text-center flex items-center justify-center gap-2"><i class="fa-solid fa-shoe-prints text-indigo-400"></i> 4.0 LANGKAH SISTEMATIK PEMBINAAN JSU</h4>
+                                <div class="relative max-w-2xl mx-auto">
+                                    <!-- Garisan Timeline -->
+                                    <div class="absolute left-4 top-4 bottom-4 w-0.5 bg-indigo-200"></div>
+                                    
+                                    <div class="space-y-10">
+                                        <!-- Step 1 -->
+                                        <div class="relative pl-12">
+                                            <div class="absolute left-0 top-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-black text-sm shadow">1</div>
+                                            <strong class="font-bold text-indigo-800">Analisis DSKP & Masa Pengajaran</strong>
+                                            <p class="text-sm text-slate-600 mt-1">Menyemak DSKP untuk mengenal pasti topik dan mengira jumlah jam interaksi bagi setiap topik.</p>
+                                        </div>
+                                        <!-- Step 2 -->
+                                        <div class="relative pl-12">
+                                            <div class="absolute left-0 top-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-black text-sm shadow">2</div>
+                                            <strong class="font-bold text-indigo-800">Kira Peratusan Pemberatan Topik</strong>
+                                            <p class="text-sm text-slate-600 mt-1">Pemberatan topik dikira berdasarkan nisbah masa pengajaran. Formula:</p>
+                                            <img src="langkah2.png" alt="Formula Pemberatan Topik" class="mt-2 rounded-lg border border-slate-200 shadow-sm bg-white p-2 max-w-sm cursor-pointer hover:shadow-md hover:ring-2 hover:ring-indigo-400 transition-all" onclick="openModal('langkah2.png')">
+                                        </div>
+                                        <!-- Step 3 -->
+                                        <div class="relative pl-12">
+                                            <div class="absolute left-0 top-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-black text-sm shadow">3</div>
+                                            <strong class="font-bold text-indigo-800">Tentukan Jumlah Soalan</strong>
+                                            <p class="text-sm text-slate-600 mt-1">Jumlah soalan ditetapkan ialah <strong>16 soalan</strong>, sesuai dengan tempoh ujian.</p>
+                                        </div>
+                                        <!-- Step 4 -->
+                                        <div class="relative pl-12">
+                                            <div class="absolute left-0 top-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-black text-sm shadow">4</div>
+                                            <strong class="font-bold text-indigo-800">Tentukan Aras Kognitif (Nisbah)</strong>
+                                            <p class="text-sm text-slate-600 mt-1">Adaptasi nisbah KPM untuk 16 soalan menghasilkan taburan <strong>8 (Rendah) : 5 (Sederhana) : 3 (Tinggi)</strong>.</p>
+                                            <img src="nisbah.png" alt="Formula Nisbah Aras Kognitif" class="mt-2 rounded-lg border border-slate-200 shadow-sm bg-white p-2 max-w-sm cursor-pointer hover:shadow-md hover:ring-2 hover:ring-indigo-400 transition-all" onclick="openModal('nisbah.png')">
+                                        </div>
+                                        <!-- Step 5 & 6 -->
+                                        <div class="relative pl-12">
+                                            <div class="absolute left-0 top-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-black text-sm shadow">5/6</div>
+                                            <strong class="font-bold text-indigo-800">Kira Agihan Item & Bina Matriks JSU</strong>
+                                            <p class="text-sm text-slate-600 mt-1">Bilangan item bagi setiap tajuk dikira menggunakan formula, kemudian data dipindahkan ke dalam matriks JSU (Jadual 1 & 2 di bawah).</p>
+                                            <img src="langkah5.png" alt="Formula Bilangan Item Per Topik" class="mt-2 rounded-lg border border-slate-200 shadow-sm bg-white p-2 max-w-sm cursor-pointer hover:shadow-md hover:ring-2 hover:ring-indigo-400 transition-all" onclick="openModal('langkah5.png')">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="font-bold text-emerald-800 bg-emerald-100/50 px-4 py-2.5 rounded-t-xl border border-emerald-200 border-b-0 text-sm flex items-center justify-between">
+                        <span>JADUAL 1: PENETAPAN PEMBINAAN INSTRUMEN</span>
+                        <i class="fa-solid fa-clock text-emerald-600"></i>
+                    </h3>
+                    <div class="overflow-x-auto rounded-b-xl border border-emerald-200 mb-8 shadow-sm">
+                        <table class="w-full text-left text-xs whitespace-nowrap min-w-[800px]">
+                            <thead class="bg-emerald-800 text-white font-medium tracking-wide">
+                                <tr>
+                                    <th class="p-3 border-r border-emerald-700 text-center w-16">SP</th>
+                                    <th class="p-3 border-r border-emerald-700">Standard Pembelajaran</th>
+                                    <th class="p-3 border-r border-emerald-700 text-center w-20">Jam</th>
+                                    <th class="p-3 border-r border-emerald-700 text-center w-24">Wajaran (%)</th>
+                                    <th class="p-3 border-r border-emerald-700 text-center w-24">Kiraan Item</th>
+                                    <th class="p-3 border-r border-emerald-700 text-center bg-emerald-900 w-28">Item Muktamad</th>
+                                    <th class="p-3 text-center bg-emerald-950 w-32">Markah Muktamad</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 bg-white">
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="p-3 text-center font-black text-slate-500 border-r border-slate-100">6.1.1</td>
+                                    <td class="p-3 border-r border-slate-100 text-slate-700 truncate max-w-[200px]" title="Menyatakan maksud & hukum menutup aurat">Menyatakan maksud & hukum...</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-mono text-slate-500">0.24</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-mono text-emerald-600 font-bold">12%</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-mono text-slate-500">1.92</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-black bg-emerald-50 text-emerald-800">2</td>
+                                    <td class="p-3 text-center font-bold bg-amber-50/50 text-amber-800">2 <span class="text-[9px] font-normal text-amber-600 block leading-none mt-1">(5.71%)</span></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="p-3 text-center font-black text-slate-500 border-r border-slate-100">6.1.2</td>
+                                    <td class="p-3 border-r border-slate-100 text-slate-700 truncate max-w-[200px]" title="Menerangkan hukum berdasarkan dalil naqli">Menerangkan hukum dalil...</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-mono text-slate-500">0.24</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-mono text-emerald-600 font-bold">12%</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-mono text-slate-500">1.92</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-black bg-emerald-50 text-emerald-800">2</td>
+                                    <td class="p-3 text-center font-bold bg-amber-50/50 text-amber-800">2 <span class="text-[9px] font-normal text-amber-600 block leading-none mt-1">(5.71%)</span></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="p-3 text-center font-black text-slate-500 border-r border-slate-100">6.1.3</td>
+                                    <td class="p-3 border-r border-slate-100 text-slate-700 truncate max-w-[200px]" title="Menjelaskan adab & ciri-ciri berpakaian">Menjelaskan adab & ciri...</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-mono text-slate-500">0.40</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-mono text-emerald-600 font-bold">20%</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-mono text-slate-500">3.20</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-black bg-emerald-50 text-emerald-800">3</td>
+                                    <td class="p-3 text-center font-bold bg-amber-50/50 text-amber-800">3 <span class="text-[9px] font-normal text-amber-600 block leading-none mt-1">(8.57%)</span></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="p-3 text-center font-black text-slate-500 border-r border-slate-100">6.1.4</td>
+                                    <td class="p-3 border-r border-slate-100 text-slate-700 truncate max-w-[200px]" title="Menghafaz doa berpakaian dan mengamalkannya">Menghafaz doa berpakaian...</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-mono text-slate-500">0.40</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-mono text-emerald-600 font-bold">20%</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-mono text-slate-500">3.20</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-black bg-emerald-50 text-emerald-800">2</td>
+                                    <td class="p-3 text-center font-bold bg-amber-50/50 text-amber-800">5 <span class="text-[9px] font-normal text-amber-600 block leading-none mt-1">(14.29%)</span></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="p-3 text-center font-black text-slate-500 border-r border-slate-100">6.1.5</td>
+                                    <td class="p-3 border-r border-slate-100 text-slate-700 truncate max-w-[200px]" title="Mengaplikasikan adab berpakaian">Mengaplikasikan adab...</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-mono text-slate-500">0.40</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-mono text-emerald-600 font-bold">20%</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-mono text-slate-500">3.20</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-black bg-emerald-50 text-emerald-800">4</td>
+                                    <td class="p-3 text-center font-bold bg-amber-50/50 text-amber-800">11 <span class="text-[9px] font-normal text-amber-600 block leading-none mt-1">(31.43%)</span></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="p-3 text-center font-black text-slate-500 border-r border-slate-100">6.1.6</td>
+                                    <td class="p-3 border-r border-slate-100 text-slate-700 truncate max-w-[200px]" title="Merumuskan adab berpakaian">Merumuskan adab berpakaian...</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-mono text-slate-500">0.16</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-mono text-emerald-600 font-bold">8%</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-mono text-slate-500">1.28</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-black bg-emerald-50 text-emerald-800">1</td>
+                                    <td class="p-3 text-center font-bold bg-amber-50/50 text-amber-800">4 <span class="text-[9px] font-normal text-amber-600 block leading-none mt-1">(11.43%)</span></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="p-3 text-center font-black text-slate-500 border-r border-slate-100">6.1.7</td>
+                                    <td class="p-3 border-r border-slate-100 text-slate-700 truncate max-w-[200px]" title="Mencontohi sunnah Rasulullah">Mencontohi sunnah...</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-mono text-slate-500">0.16</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-mono text-emerald-600 font-bold">8%</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-mono text-slate-500">1.28</td>
+                                    <td class="p-3 text-center border-r border-slate-100 font-black bg-emerald-50 text-emerald-800">2</td>
+                                    <td class="p-3 text-center font-bold bg-amber-50/50 text-amber-800">8 <span class="text-[9px] font-normal text-amber-600 block leading-none mt-1">(22.86%)</span></td>
+                                </tr>
+                            </tbody>
+                            <tfoot class="bg-slate-800 text-white text-xs">
+                                <tr>
+                                    <td colspan="2" class="p-3 text-right font-bold text-slate-300">JUMLAH KESELURUHAN</td>
+                                    <td class="p-3 text-center font-mono">2.0 Jam</td>
+                                    <td class="p-3 text-center font-mono font-bold text-emerald-400">100%</td>
+                                    <td class="p-3 text-center font-mono">16.00</td>
+                                    <td class="p-3 text-center font-black text-amber-400 text-sm">16 Item</td>
+                                    <td class="p-3 text-center font-black text-amber-400 text-sm">35 Markah</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <!-- Formula Pengiraan dengan KaTeX -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 hover:border-indigo-300 transition-colors">
+                            <h4 class="text-xs font-bold text-slate-500 mb-3 uppercase tracking-wider flex items-center gap-2"><span class="bg-indigo-100 text-indigo-700 w-5 h-5 flex items-center justify-center rounded-full">1</span> Formula Peratusan Wajaran</h4>
+                            <div id="form1" class="text-xs lg:text-sm text-center py-3 bg-white rounded-lg shadow-sm border border-slate-100"></div>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 hover:border-indigo-300 transition-colors">
+                            <h4 class="text-xs font-bold text-slate-500 mb-3 uppercase tracking-wider flex items-center gap-2"><span class="bg-indigo-100 text-indigo-700 w-5 h-5 flex items-center justify-center rounded-full">2</span> Formula Kiraan Item</h4>
+                            <div id="form2" class="text-xs lg:text-sm text-center py-3 bg-white rounded-lg shadow-sm border border-slate-100"></div>
+                        </div>
+                    </div>
+
+                    <h3 class="font-bold text-indigo-900 bg-indigo-100/50 px-4 py-2.5 rounded-t-xl border border-indigo-200 border-b-0 text-sm flex items-center justify-between">
+                        <span>JADUAL 2: PEMBAHAGIAN TAHAP KBAT (NISBAH 5:3:2)</span>
+                        <i class="fa-solid fa-brain text-indigo-600"></i>
+                    </h3>
+                    <div class="overflow-x-auto rounded-b-xl border border-indigo-200 shadow-sm">
+                        <table class="w-full text-center text-[11px] lg:text-xs whitespace-nowrap min-w-[800px] border-collapse">
+                            <thead class="bg-indigo-800 text-white font-medium tracking-wide">
+                                <tr>
+                                    <th rowspan="2" class="p-2 border border-indigo-700 w-10">Bil</th>
+                                    <th rowspan="2" class="p-2 border border-indigo-700 text-left min-w-[200px]">Topik / Standard Pembelajaran</th>
+                                    <th colspan="3" class="p-2 border border-indigo-700 bg-indigo-900">Jenis Soalan</th>
+                                    <th colspan="6" class="p-2 border border-indigo-700 bg-slate-900">Aras Kognitif (Tahap Bloom)</th>
+                                </tr>
+                                <tr>
+                                    <th class="p-2 border border-indigo-700 bg-indigo-700/80 w-16 text-[10px]">Objektif</th>
+                                    <th class="p-2 border border-indigo-700 bg-indigo-700/80 w-16 text-[10px]">Struktur</th>
+                                    <th class="p-2 border border-indigo-700 bg-indigo-700/80 w-16 text-[10px]">Esei</th>
+                                    <!-- Aras Mudah -->
+                                    <th class="p-2 border border-indigo-700 bg-emerald-600/90 text-white w-16 text-[10px]">Mengingat</th>
+                                    <th class="p-2 border border-indigo-700 bg-emerald-600/90 text-white w-16 text-[10px]">Memahami</th>
+                                    <!-- Aras Sederhana -->
+                                    <th class="p-2 border border-indigo-700 bg-amber-500/90 text-white w-16 text-[10px]">Aplikasi</th>
+                                    <th class="p-2 border border-indigo-700 bg-amber-500/90 text-white w-16 text-[10px]">Analisis</th>
+                                    <!-- Aras Sukar -->
+                                    <th class="p-2 border border-indigo-700 bg-rose-600/90 text-white w-16 text-[10px]">Menilai</th>
+                                    <th class="p-2 border border-indigo-700 bg-rose-600/90 text-white w-16 text-[10px]">Mencipta</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-slate-100">
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="p-2 border-r border-slate-200 font-bold text-slate-400">1</td>
+                                    <td class="p-2 border-r border-slate-200 text-left font-medium text-slate-700">Maksud & hukum aurat</td>
+                                    <td class="p-2 border-r border-slate-200 font-mono text-slate-500">2</td><td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200"></td>
+                                    <td class="p-2 border-r border-slate-200 bg-emerald-50 text-emerald-700 font-black">S1, S2</td><td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200 bg-slate-50"></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="p-2 border-r border-slate-200 font-bold text-slate-400">2</td>
+                                    <td class="p-2 border-r border-slate-200 text-left font-medium text-slate-700">Hukum dalil naqli</td>
+                                    <td class="p-2 border-r border-slate-200 font-mono text-slate-500">2</td><td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200"></td>
+                                    <td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200 bg-emerald-50 text-emerald-700 font-black">S4</td><td class="p-2 border-r border-slate-200 bg-amber-50 text-amber-700 font-black">S3</td><td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200 bg-slate-50"></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="p-2 border-r border-slate-200 font-bold text-slate-400">3</td>
+                                    <td class="p-2 border-r border-slate-200 text-left font-medium text-slate-700">Adab & Ciri Pakaian</td>
+                                    <td class="p-2 border-r border-slate-200 font-mono text-slate-500">3</td><td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200"></td>
+                                    <td class="p-2 border-r border-slate-200 bg-emerald-50 text-emerald-700 font-black">S5</td><td class="p-2 border-r border-slate-200 bg-emerald-50 text-emerald-700 font-black">S6, S7</td><td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200 bg-slate-50"></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="p-2 border-r border-slate-200 font-bold text-slate-400">4</td>
+                                    <td class="p-2 border-r border-slate-200 text-left font-medium text-slate-700">Doa Berpakaian</td>
+                                    <td class="p-2 border-r border-slate-200 font-mono text-slate-500">1</td><td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200 font-mono text-slate-500">1</td>
+                                    <td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200 bg-emerald-50 text-emerald-700 font-black">S8</td><td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200 bg-rose-50 text-rose-700 font-black">S16</td><td class="p-2 border-r border-slate-200 bg-slate-50"></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="p-2 border-r border-slate-200 font-bold text-slate-400">5</td>
+                                    <td class="p-2 border-r border-slate-200 text-left font-medium text-slate-700">Mengaplikasi adab</td>
+                                    <td class="p-2 border-r border-slate-200 font-mono text-slate-500">2</td><td class="p-2 border-r border-slate-200 font-mono text-slate-500">1</td><td class="p-2 border-r border-slate-200 font-mono text-slate-500">1</td>
+                                    <td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200 bg-emerald-50 text-emerald-700 font-black">S9</td><td class="p-2 border-r border-slate-200 bg-amber-50 text-amber-700 font-black">S11</td><td class="p-2 border-r border-slate-200 bg-amber-50 text-amber-700 font-black">S10</td><td class="p-2 border-r border-slate-200 bg-rose-50 text-rose-700 font-black">S14</td><td class="p-2 border-r border-slate-200 bg-slate-50"></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="p-2 border-r border-slate-200 font-bold text-slate-400">6</td>
+                                    <td class="p-2 border-r border-slate-200 text-left font-medium text-slate-700">Merumus adab</td>
+                                    <td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200 font-mono text-slate-500">1</td>
+                                    <td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200 bg-amber-50 text-amber-700 font-black">S13</td><td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200 bg-slate-50"></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="p-2 border-r border-slate-200 font-bold text-slate-400">7</td>
+                                    <td class="p-2 border-r border-slate-200 text-left font-medium text-slate-700">Mencontohi sunnah</td>
+                                    <td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200 font-mono text-slate-500">1</td><td class="p-2 border-r border-slate-200 font-mono text-slate-500">1</td>
+                                    <td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200 bg-amber-50 text-amber-700 font-black">S12</td><td class="p-2 border-r border-slate-200"></td><td class="p-2 border-r border-slate-200 bg-rose-50 text-rose-700 font-black">S15</td><td class="p-2 border-r border-slate-200 bg-slate-50"></td>
+                                </tr>
+                            </tbody>
+                            <tfoot class="bg-indigo-50 font-black text-indigo-900 border-t-4 border-indigo-200">
+                                <tr>
+                                    <td colspan="2" class="p-3 text-right text-xs uppercase tracking-wider">Jumlah Keseluruhan Item</td>
+                                    <td class="p-3 text-sm">10</td><td class="p-3 text-sm">2</td><td class="p-3 text-sm">4</td>
+                                    <td class="p-3 text-emerald-700 text-sm border-t-4 border-emerald-400">3</td>
+                                    <td class="p-3 text-emerald-700 text-sm border-t-4 border-emerald-400">5</td>
+                                    <td class="p-3 text-amber-600 text-sm border-t-4 border-amber-400">3</td>
+                                    <td class="p-3 text-amber-600 text-sm border-t-4 border-amber-400">2</td>
+                                    <td class="p-3 text-rose-600 text-sm border-t-4 border-rose-400">3</td>
+                                    <td class="p-3 text-slate-400 text-sm border-t-4 border-slate-300">0</td>
+                                </tr>
+                                <tr class="bg-indigo-900 text-white text-xs font-bold tracking-widest">
+                                    <td colspan="5" class="p-2 text-right">NISBAH ARAS (MUDAH : SEDERHANA : SUKAR) =</td>
+                                    <td colspan="2" class="p-2 bg-emerald-700 text-center">8 MUDAH</td>
+                                    <td colspan="2" class="p-2 bg-amber-600 text-center">5 SEDERHANA</td>
+                                    <td colspan="2" class="p-2 bg-rose-700 text-center">3 SUKAR</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="instrumen" class="tab-content space-y-6">
+                <!-- Kawalan Instrumen: Bahasa & Bahagian -->
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 bg-white p-3 rounded-2xl shadow-sm border border-slate-200 w-max mx-auto relative z-10">
+                    
+                    <!-- Rumi / Jawi Toggle (Khusus Pembentangan) -->
+                    <div class="flex bg-slate-100 p-1 rounded-full shadow-inner border border-slate-200">
+                        <button onclick="setLanguage('rumi')" id="btn-lang-rumi-local" class="px-5 py-1.5 rounded-full font-bold text-sm bg-indigo-600 text-white shadow transition-all duration-300 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-white opacity-80"></span> Rumi
+                        </button>
+                        <button onclick="setLanguage('jawi')" id="btn-lang-jawi-local" class="px-5 py-1.5 rounded-full font-bold text-sm text-slate-500 hover:text-slate-800 transition-all duration-300 font-jawi flex items-center gap-2" dir="rtl" style="font-size: 1rem;">
+                            <span class="w-2 h-2 rounded-full bg-transparent border border-slate-400"></span> جاوي
+                        </button>
+                    </div>
+
+                    <div class="hidden sm:block w-px h-8 bg-slate-200"></div>
+
+                    <!-- Toggle Bahagian A / B -->
+                    <div class="flex bg-slate-100 p-1 rounded-full shadow-inner border border-slate-200">
+                        <button onclick="switchSoalan('A')" id="btn-soalan-A" class="soalan-tab px-6 py-1.5 rounded-full font-bold text-sm bg-emerald-600 text-white shadow transition-all duration-300">Bahagian A (Objektif)</button>
+                        <button onclick="switchSoalan('B')" id="btn-soalan-B" class="soalan-tab px-6 py-1.5 rounded-full font-bold text-sm text-slate-500 hover:text-slate-800 transition-all duration-300">Bahagian B (Subjektif)</button>
+                    </div>
+                </div>
+
+                <!-- SOALAN BAHAGIAN A -->
+                <div id="soalan-A" class="soalan-content block space-y-4">
+                    <div class="bg-gradient-to-r from-emerald-50 to-white border border-emerald-200 p-4 rounded-2xl flex items-center justify-between shadow-sm">
+                        <div>
+                            <h3 class="font-black text-emerald-800 text-lg">Soalan Objektif (10 Markah)</h3>
+                            <p class="text-xs font-medium text-emerald-600 mt-0.5">Pilih dan klik pada pilihan jawapan yang tepat untuk menyemak skema secara automatik.</p>
+                        </div>
+                        <div class="text-3xl text-emerald-200 drop-shadow-sm"><i class="fa-solid fa-list-check"></i></div>
+                    </div>
+                    
+                    <div id="objektif-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Javascript will inject objective questions here -->
+                    </div>
+                </div>
+
+                <!-- SOALAN BAHAGIAN B -->
+                <div id="soalan-B" class="soalan-content hidden space-y-5">
+                    <div class="bg-gradient-to-r from-amber-50 to-white border border-amber-200 p-4 rounded-2xl flex items-center justify-between shadow-sm">
+                        <div>
+                            <h3 class="font-black text-amber-800 text-lg">Soalan Struktur & Esei (25 Markah)</h3>
+                            <p class="text-xs font-medium text-amber-600 mt-0.5">Soalan aplikasi, analisis, dan penilaian (KBAT) berdasarkan situasi harian murid.</p>
+                        </div>
+                        <div class="text-3xl text-amber-200 drop-shadow-sm"><i class="fa-solid fa-pen-nib"></i></div>
+                    </div>
+
+                    <!-- Soalan 11 (Struktur) -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4 hover:shadow-md transition duration-300 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-16 h-16 bg-amber-50 rounded-bl-full -z-0"></div>
+                        <div class="flex justify-between items-center border-b border-slate-100 pb-3 relative z-10">
+                            <span class="bg-gradient-to-r from-amber-500 to-orange-400 text-white font-black text-xs px-3 py-1 rounded shadow-sm">S11 (5 Markah)</span>
+                            <div class="flex flex-col items-end">
+                                <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Format: Struktur</span>
+                                <span class="text-[10px] text-amber-600 font-mono font-bold">SP 6.1.5 | Mengaplikasi</span>
+                            </div>
+                        </div>
+                        <p class="text-sm font-bold text-slate-700 lang-rumi flex gap-2"><i class="fa-solid fa-circle-play text-amber-400 mt-0.5"></i> Gariskan satu jawapan yang betul bagi situasi di bawah.</p>
+                        <p class="font-jawi text-slate-700 lang-jawi font-bold text-right" dir="rtl">ڬاريسكن ساتو جواڤن يڠ بتول باڬي سيتواسي دباوه.</p>
+                        
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <ul class="space-y-4 text-sm text-slate-700 lang-rumi">
+                                <li class="flex gap-3 items-start"><span class="font-black text-slate-400">1.</span> <span>Danial memilih untuk memakai seluar trek yang (<strong>ketat / <span class="text-emerald-600 underline decoration-2 underline-offset-4 cursor-pointer hover:bg-emerald-50 transition-colors">longgar</span></strong>) semasa Pendidikan Jasmani.</span></li>
+                                <li class="flex gap-3 items-start"><span class="font-black text-slate-400">2.</span> <span>Sebelum bermain, Aina memastikan tudung yang dipakainya adalah (<strong><span class="text-emerald-600 underline decoration-2 underline-offset-4 cursor-pointer hover:bg-emerald-50 transition-colors">tebal</span> / jarang</strong>).</span></li>
+                                <li class="flex gap-3 items-start"><span class="font-black text-slate-400">3.</span> <span>Haziq mendahulukan tangan (<strong>kiri / <span class="text-emerald-600 underline decoration-2 underline-offset-4 cursor-pointer hover:bg-emerald-50 transition-colors">kanan</span></strong>) semasa menyarung lengan kemeja sekolahnya.</span></li>
+                                <li class="flex gap-3 items-start"><span class="font-black text-slate-400">4.</span> <span>Sarah mendapati baju kurungnya ada belahan. Tindakan Sarah ialah (<strong><span class="text-emerald-600 underline decoration-2 underline-offset-4 cursor-pointer hover:bg-emerald-50 transition-colors">menjahit</span> / membiarkan</strong>) belahan tersebut.</span></li>
+                                <li class="flex gap-3 items-start"><span class="font-black text-slate-400">5.</span> <span>Luqman sentiasa membaca (<strong><span class="text-emerald-600 underline decoration-2 underline-offset-4 cursor-pointer hover:bg-emerald-50 transition-colors">basmalah</span> / selawat</strong>) sebelum menyarung pakaian.</span></li>
+                            </ul>
+                            <!-- Jawi translation mapping -->
+                            <ul class="space-y-4 font-jawi text-slate-700 lang-jawi" dir="rtl">
+                                <li class="flex gap-3 items-start"><span class="font-black text-slate-400">١.</span> <span>دانيال مميليه اونتوق مماكاي سلوار يڠ ( <strong>كتت  / <span class="text-emerald-600 underline decoration-2 underline-offset-4">لوڠڬر</span></strong> ) سماس ڤنديديقن جسمني.</span></li>
+                                <li class="flex gap-3 items-start"><span class="font-black text-slate-400">٢.</span> <span>سبلوم برماءين، سيتي ممستيكن تودوڠ يغ دڤاكايڽ ادله ( <strong><span class="text-emerald-600 underline decoration-2 underline-offset-4">تبل</span>  / جارڠ</strong> ).</span></li>
+                                <li class="flex gap-3 items-start"><span class="font-black text-slate-400">٣.</span> <span>هازيق مندهولوكن تاڠن ( <strong>كيري  / <span class="text-emerald-600 underline decoration-2 underline-offset-4">كانن</span></strong> ) سماس مڽاروڠ لڠن كميجا.</span></li>
+                                <li class="flex gap-3 items-start"><span class="font-black text-slate-400">٤.</span> <span>ساره منداڤتي باجو كوروڠڽ اد بلهن. تيندقن ساره اياله ( <strong><span class="text-emerald-600 underline decoration-2 underline-offset-4">منجاهيت</span>  / ممبياركن</strong> ) بلهن ترسبوت.</span></li>
+                                <li class="flex gap-3 items-start"><span class="font-black text-slate-400">٥.</span> <span>لقمان سنتياس ممباچ ( <strong><span class="text-emerald-600 underline decoration-2 underline-offset-4">بسملة</span>  / صلوات</strong> ) سبلوم مڽاروڠ ڤاكاين.</span></li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Analisis & Konstruk S11 -->
+                        <div class="pt-3 border-t border-slate-100 mt-2">
+                            <button onclick="toggleAnalysis('subj-11')" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 bg-indigo-50 px-3 py-1.5 rounded-lg transition-colors border border-transparent">
+                                <i class="fa-solid fa-microscope"></i> Papar Analisis & Konstruk Item
+                            </button>
+                            <div id="analysis-subj-11" class="hidden mt-3 p-4 bg-gradient-to-br from-indigo-50 to-blue-50/50 rounded-xl border border-indigo-100 text-xs text-slate-700 space-y-2.5 shadow-inner">
+                                <div class="flex flex-col sm:flex-row gap-1 sm:gap-2"><span class="font-bold text-indigo-800 w-24 shrink-0 bg-indigo-100/50 px-2 py-0.5 rounded">Konstruk:</span> <span class="leading-relaxed"><span class="bg-indigo-100 text-indigo-800 px-1.5 rounded mr-1">Mengaplikasi (C3) / Sederhana</span> Menguji keupayaan menentukan ciri pakaian yang tepat dalam pelbagai situasi. S1(Danial): longgar. S2(Aina): tebal. S3(Haziq): kanan. S4(Sarah): menjahit. S5(Luqman): basmalah.</span></div>
+                                <div class="flex flex-col sm:flex-row gap-1 sm:gap-2"><span class="font-bold text-red-700 w-24 shrink-0 bg-red-100/50 px-2 py-0.5 rounded">Error Alert:</span> <span class="text-red-800">Jika murid menggariskan 2 jawapan (tanda ragu-ragu), 0 markah diberikan bagi sub-item tersebut.</span></div>
+                                <div class="flex flex-col sm:flex-row gap-1 sm:gap-2"><span class="font-bold text-emerald-700 w-24 shrink-0 bg-emerald-100/50 px-2 py-0.5 rounded">Intervensi:</span> <span class="text-emerald-800">Bina senarai semak 'Pakaian Harian' tampal di almari asrama/rumah.</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Soalan 12 (Struktur) -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4 hover:shadow-md transition duration-300 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-16 h-16 bg-amber-50 rounded-bl-full -z-0"></div>
+                        <div class="flex justify-between items-center border-b border-slate-100 pb-3 relative z-10">
+                            <span class="bg-gradient-to-r from-amber-500 to-orange-400 text-white font-black text-xs px-3 py-1 rounded shadow-sm">S12 (4 Markah)</span>
+                            <div class="flex flex-col items-end">
+                                <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Format: Isi Tempat Kosong</span>
+                                <span class="text-[10px] text-amber-600 font-mono font-bold">SP 6.1.7 | Mengaplikasi</span>
+                            </div>
+                        </div>
+                        
+                        <p class="text-sm font-bold text-slate-700 lang-rumi flex gap-2 mb-2"><i class="fa-solid fa-circle-play text-amber-400 mt-0.5"></i> Isi tempat kosong dengan pilihan perkataan yang tepat.</p>
+                        <p class="font-jawi text-slate-700 lang-jawi font-bold text-right mb-2 flex justify-end gap-2" dir="rtl">ايسي تمڤت كوسوڠ دڠن ڤيليهن ڤركاتاءن يڠ تڤت.<i class="fa-solid fa-circle-play text-amber-400 mt-1"></i></p>
+                        
+                        <div class="flex justify-center flex-wrap gap-3 mb-5 lang-rumi">
+                            <span class="bg-white border-2 border-slate-200 px-4 py-1.5 rounded-full text-sm font-bold text-slate-700 shadow-sm cursor-grab active:cursor-grabbing hover:border-emerald-300 transition-colors">Sederhana</span>
+                            <span class="bg-white border-2 border-slate-200 px-4 py-1.5 rounded-full text-sm font-bold text-slate-700 shadow-sm cursor-grab active:cursor-grabbing hover:border-emerald-300 transition-colors">Syukur</span>
+                            <span class="bg-white border-2 border-slate-200 px-4 py-1.5 rounded-full text-sm font-bold text-slate-700 shadow-sm cursor-grab active:cursor-grabbing hover:border-emerald-300 transition-colors">Bersih</span>
+                            <span class="bg-white border-2 border-slate-200 px-4 py-1.5 rounded-full text-sm font-bold text-slate-700 shadow-sm cursor-grab active:cursor-grabbing hover:border-emerald-300 transition-colors">Mengibas</span>
+                        </div>
+                        
+                        <div class="flex justify-center flex-wrap gap-3 mb-5 lang-jawi font-jawi" dir="rtl">
+                            <span class="bg-white border-2 border-slate-200 px-4 py-1.5 rounded-full text-sm font-bold text-slate-700 shadow-sm cursor-grab active:cursor-grabbing hover:border-emerald-300 transition-colors">سدرهانا</span>
+                            <span class="bg-white border-2 border-slate-200 px-4 py-1.5 rounded-full text-sm font-bold text-slate-700 shadow-sm cursor-grab active:cursor-grabbing hover:border-emerald-300 transition-colors">شكور</span>
+                            <span class="bg-white border-2 border-slate-200 px-4 py-1.5 rounded-full text-sm font-bold text-slate-700 shadow-sm cursor-grab active:cursor-grabbing hover:border-emerald-300 transition-colors">برسيه</span>
+                            <span class="bg-white border-2 border-slate-200 px-4 py-1.5 rounded-full text-sm font-bold text-slate-700 shadow-sm cursor-grab active:cursor-grabbing hover:border-emerald-300 transition-colors">مڠيبس</span>
+                        </div>
+                        
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <ul class="space-y-4 text-sm text-slate-700 lang-rumi">
+                                <li class="flex gap-2 items-start"><span class="font-black text-slate-400">1.</span> <p>Siti memilih untuk memakai rekaan pakaian yang <span class="text-emerald-700 font-bold border-b-2 border-emerald-400 px-3 py-0.5 bg-emerald-50 rounded mx-1">sederhana</span> dan tidak terlalu mewah.</p></li>
+                                <li class="flex gap-2 items-start"><span class="font-black text-slate-400">2.</span> <p>Luqman mengamalkan rutin <span class="text-emerald-700 font-bold border-b-2 border-emerald-400 px-3 py-0.5 bg-emerald-50 rounded mx-1">mengibas</span> pakaiannya terlebih dahulu sebelum memakainya.</p></li>
+                                <li class="flex gap-2 items-start"><span class="font-black text-slate-400">3.</span> <p>Hana memastikan pakaian sukan yang digunakannya ke sekolah sentiasa <span class="text-emerald-700 font-bold border-b-2 border-emerald-400 px-3 py-0.5 bg-emerald-50 rounded mx-1">bersih</span>.</p></li>
+                                <li class="flex gap-2 items-start"><span class="font-black text-slate-400">4.</span> <p>Melafazkan doa berpakaian sebagai tanda <span class="text-emerald-700 font-bold border-b-2 border-emerald-400 px-3 py-0.5 bg-emerald-50 rounded mx-1">syukur</span> ke atas nikmat kurniaan Allah SWT.</p></li>
+                            </ul>
+                            <ul class="space-y-4 font-jawi text-slate-700 lang-jawi" dir="rtl">
+                                <li class="flex gap-2 items-start"><span class="font-black text-slate-400">١.</span> <p>سيتي مميليه اونتوق ممقاي ريكاءن ڤاكاين يڠ <span class="text-emerald-700 font-bold border-b-2 border-emerald-400 px-3 py-0.5 bg-emerald-50 rounded mx-1">سدرهانا</span> دان تيدق ترلالو ميوه.</p></li>
+                                <li class="flex gap-2 items-start"><span class="font-black text-slate-400">٢.</span> <p>لقمان مڠعملكن روتين <span class="text-emerald-700 font-bold border-b-2 border-emerald-400 px-3 py-0.5 bg-emerald-50 rounded mx-1">مڠيبس</span> ڤاكاينڽ ترلبيه دهولو سبلوم ممقايڽ.</p></li>
+                                <li class="flex gap-2 items-start"><span class="font-black text-slate-400">٣.</span> <p>هان ممستيكن ڤاكاين سوكن يڠ دڬوناكنڽ كسكوله سنتياس <span class="text-emerald-700 font-bold border-b-2 border-emerald-400 px-3 py-0.5 bg-emerald-50 rounded mx-1">برسيه</span>.</p></li>
+                                <li class="flex gap-2 items-start"><span class="font-black text-slate-400">٤.</span> <p>ملفظكن دعاء برڤاكاين سباڬاي تندا <span class="text-emerald-700 font-bold border-b-2 border-emerald-400 px-3 py-0.5 bg-emerald-50 rounded mx-1">شكور</span> كأتس نعمت كورنياءن الله SWT.</p></li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Analisis & Konstruk S12 -->
+                        <div class="pt-3 border-t border-slate-100 mt-4">
+                            <button onclick="toggleAnalysis('subj-12')" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 bg-indigo-50 px-3 py-1.5 rounded-lg transition-colors border border-transparent">
+                                <i class="fa-solid fa-microscope"></i> Papar Analisis & Konstruk Item
+                            </button>
+                            <div id="analysis-subj-12" class="hidden mt-3 p-4 bg-gradient-to-br from-indigo-50 to-blue-50/50 rounded-xl border border-indigo-100 text-xs text-slate-700 space-y-2.5 shadow-inner">
+                                <div class="flex flex-col sm:flex-row gap-1 sm:gap-2"><span class="font-bold text-indigo-800 w-24 shrink-0 bg-indigo-100/50 px-2 py-0.5 rounded">Konstruk:</span> <span class="leading-relaxed"><span class="bg-indigo-100 text-indigo-800 px-1.5 rounded mr-1">Mengaplikasi (C3) / Sederhana</span> Menguji keupayaan menterjemah kefahaman kepada nilai harian (Sederhana, Mengibas, Bersih, Syukur).</span></div>
+                                <div class="flex flex-col sm:flex-row gap-1 sm:gap-2"><span class="font-bold text-red-700 w-24 shrink-0 bg-red-100/50 px-2 py-0.5 rounded">Toleransi Ralat:</span> <span class="text-red-800">Pemeriksa perlu menerima ejaan Rumi/Jawi yang mempunyai ralat minor (cth: 'sekur') selagi mana maksud asal jawapan kekal.</span></div>
+                                <div class="flex flex-col sm:flex-row gap-1 sm:gap-2"><span class="font-bold text-emerald-700 w-24 shrink-0 bg-emerald-100/50 px-2 py-0.5 rounded">Intervensi:</span> <span class="text-emerald-800">Laksanakan kempen 'Minggu Penampilan Kemas' di peringkat sekolah.</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Container for Esei Questions 13-16 generated via JS -->
+                    <div id="esei-container" class="space-y-5"></div>
+
+                </div>
+            </section>
+
+            <section id="skema" class="tab-content space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-50 rounded-bl-full -z-0 opacity-50"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-3 mb-2 border-b border-slate-100 pb-3">
+                            <div class="p-2 bg-indigo-100 text-indigo-600 rounded-lg"><i class="fa-solid fa-list-ul"></i></div>
+                            <h2 class="font-black text-slate-800 text-xl">Skema Ringkas Pemarkahan Analitik (S13-S16)</h2>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-6 bg-slate-50 p-3 rounded-lg border border-slate-100">Penilaian soalan subjektif (esei) menggunakan skema analitik berdasarkan 3 dimensi pemarkahan: <strong class="text-indigo-600">Fakta (1m)</strong>, <strong class="text-indigo-600">Huraian (2m)</strong>, dan <strong class="text-indigo-600">Impak/Nilai (1m)</strong>.</p>
+                        
+                        <div class="space-y-4">
+                            <!-- Accordion Items for Rubrics injected via JS -->
+                            <div id="rubric-accordion-container" class="space-y-3"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Moderasi -->
+                <div class="bg-gradient-to-r from-red-50 to-rose-50 p-6 rounded-2xl border border-red-200 flex items-start gap-4 shadow-sm relative overflow-hidden">
+                    <div class="absolute -right-4 -bottom-4 text-6xl text-red-100/50"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <div class="text-red-500 text-2xl mt-1 bg-white p-2 rounded-full shadow-sm relative z-10"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="relative z-10">
+                        <h4 class="font-black text-red-900 text-sm mb-2 uppercase tracking-wide">Polisi Moderasi Penskoran & Inklusiviti</h4>
+                        <ul class="text-xs sm:text-sm text-red-800 space-y-3">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-red-400 mt-1"></i>
+                                <span><strong class="text-red-950 font-bold">Toleransi Ejaan Jawi/Rumi:</strong> Ralat ejaan Rumi atau Jawi yang bersifat minor dan tidak menjejaskan makna asal perkataan secara mutlak <strong>tidak boleh dipotong markah</strong> kandungan demi keadilan kepada murid berkeperluan khas (MBPK) / lemah literasi.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-red-400 mt-1"></i>
+                                <span><strong class="text-red-950 font-bold">Keterbukaan Hujah KBAT:</strong> Sebarang hujah KBAT alternatif murid yang logik, rasional, dan mematuhi batas akidah Islam <strong>wajib diiktiraf</strong> dan diberi markah penuh oleh panel pemeriksa.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="laporan" class="tab-content">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col md:flex-row overflow-hidden min-h-[600px]">
+                    
+                    <!-- Sidebar Navigation for Reports -->
+                    <div class="w-full md:w-64 bg-slate-50 border-b md:border-b-0 md:border-r border-slate-200 shrink-0 flex flex-col relative">
+                        <div class="p-4 border-b border-slate-200 bg-white">
+                            <h3 class="font-black text-slate-800 text-sm uppercase tracking-wider flex items-center gap-2">
+                                <i class="fa-solid fa-folder-open text-amber-500"></i> Folder Laporan
+                            </h3>
+                        </div>
+                        <div class="flex flex-row md:flex-col overflow-x-auto md:overflow-y-auto custom-scrollbar p-2 gap-1" id="report-nav-container">
+                            <button onclick="showReport('report-1')" id="nav-report-1" class="report-nav-btn active text-left px-4 py-3 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all flex items-center gap-3 shrink-0 md:shrink">
+                                <span class="bg-slate-200 text-slate-500 font-bold w-6 h-6 flex items-center justify-center rounded-md text-[10px] shrink-0">1</span>
+                                <span class="whitespace-nowrap md:whitespace-normal leading-tight">Analisis Khas Instrumen (Bahagian A & B)</span>
+                            </button>
+                            <button onclick="showReport('report-2')" id="nav-report-2" class="report-nav-btn text-left px-4 py-3 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all flex items-center gap-3 shrink-0 md:shrink">
+                                <span class="bg-slate-200 text-slate-500 font-bold w-6 h-6 flex items-center justify-center rounded-md text-[10px] shrink-0">2</span>
+                                <span class="whitespace-nowrap md:whitespace-normal leading-tight">Rubrik Analitik Mikro Super Terperinci</span>
+                            </button>
+                            <button onclick="showReport('report-3')" id="nav-report-3" class="report-nav-btn text-left px-4 py-3 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all flex items-center gap-3 shrink-0 md:shrink">
+                                <span class="bg-slate-200 text-slate-500 font-bold w-6 h-6 flex items-center justify-center rounded-md text-[10px] shrink-0">3</span>
+                                <span class="whitespace-nowrap md:whitespace-normal leading-tight">Rubrik Holistik Integratif (PBD)</span>
+                            </button>
+                            <button onclick="showReport('report-4')" id="nav-report-4" class="report-nav-btn text-left px-4 py-3 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all flex items-center gap-3 shrink-0 md:shrink">
+                                <span class="bg-slate-200 text-slate-500 font-bold w-6 h-6 flex items-center justify-center rounded-md text-[10px] shrink-0">4</span>
+                                <span class="whitespace-nowrap md:whitespace-normal leading-tight">Rubrik Pembangunan (Formatif)</span>
+                            </button>
+                            <button onclick="showReport('report-5')" id="nav-report-5" class="report-nav-btn text-left px-4 py-3 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all flex items-center gap-3 shrink-0 md:shrink">
+                                <span class="bg-slate-200 text-slate-500 font-bold w-6 h-6 flex items-center justify-center rounded-md text-[10px] shrink-0">5</span>
+                                <span class="whitespace-nowrap md:whitespace-normal leading-tight">Penetapan Tahap Penguasaan (TP)</span>
+                            </button>
+                            <button onclick="showReport('report-6')" id="nav-report-6" class="report-nav-btn text-left px-4 py-3 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all flex items-center gap-3 shrink-0 md:shrink">
+                                <span class="bg-slate-200 text-slate-500 font-bold w-6 h-6 flex items-center justify-center rounded-md text-[10px] shrink-0">6</span>
+                                <span class="whitespace-nowrap md:whitespace-normal leading-tight">Isu-Isu Semasa Pentaksiran (Penyelesaian)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Report Content Area -->
+                    <div class="flex-1 p-4 md:p-8 bg-white overflow-y-auto relative h-[600px] md:h-[800px] custom-scrollbar">
+                        
+                        <!-- Header for Reports -->
+                        <div class="border-b-2 border-emerald-500 pb-4 mb-6">
+                            <h2 class="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-1">Mata Pelajaran: Pendidikan Islam Tahun 4</h2>
+                            <h1 class="text-2xl font-black text-slate-800 leading-tight">Dokumen Analisis & Kit Pentaksiran Autentik</h1>
+                            <p class="text-sm text-slate-500 mt-1">Kod Kursus: PIMK2082R | Bidang: Adab (Tutuplah Auratmu)</p>
+                        </div>
+
+                        <!-- REPORT 1: ANALISIS KHAS INSTRUMEN -->
+                        <div id="report-1" class="report-content active space-y-8">
+                            <div>
+                                <h3 class="text-lg font-black text-slate-800 border-l-4 border-amber-500 pl-3 mb-4 flex items-center gap-2">
+                                    Dokumen 1: Analisis Khas Instrumen Pentaksiran
+                                </h3>
+                                <div class="bg-blue-50 border border-blue-100 p-4 rounded-xl text-sm text-blue-900 mb-6 shadow-sm">
+                                    <p><strong>Tujuan:</strong> Mendiagnosis kualiti teknikal, kesahan kandungan, dan justifikasi pedagogi bagi setiap item (S1-S16). Analisis membedah elemen pengalih (distraktor) dan merangka intervensi kelas untuk merawat ralat pemikiran (error alert) murid.</p>
+                                </div>
+
+                                <div class="space-y-6">
+                                    <!-- Dynamic Injection of Bahagian A & B Analysis Cards via JS -->
+                                    <h4 class="font-bold text-emerald-800 bg-emerald-100 inline-block px-3 py-1 rounded">Bahagian A: Soalan Objektif</h4>
+                                    <div id="analisis-objektif-container" class="space-y-4"></div>
+                                    
+                                    <h4 class="font-bold text-amber-800 bg-amber-100 inline-block px-3 py-1 rounded mt-8">Bahagian B: Soalan Struktur & Esei</h4>
+                                    <div id="analisis-subjektif-container" class="space-y-4"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- REPORT 2: RUBRIK ANALITIK MIKRO -->
+                        <div id="report-2" class="report-content space-y-6">
+                            <h3 class="text-lg font-black text-slate-800 border-l-4 border-indigo-500 pl-3 mb-4">
+                                Dokumen 2: Rubrik Analitik Mikro Super Terperinci
+                            </h3>
+                            <div class="bg-indigo-50 border border-indigo-100 p-4 rounded-xl text-sm text-indigo-900 mb-6 shadow-sm">
+                                <p><strong>Metodologi Penskoran:</strong> Item S13-S16 menggunakan model 3 dimensi (Fakta [1.0m] + Huraian [2.0m] + Impak [1.0m] = 4.0m). Skala 0.5m digunakan untuk membezakan nuansa jawapan murid dengan ketepatan tinggi.</p>
+                            </div>
+                            
+                            <div class="space-y-8" id="rubrik-mikro-container">
+                                <!-- Injected via JS -->
+                            </div>
+                        </div>
+
+                        <!-- REPORT 3: RUBRIK HOLISTIK INTEGRATIF -->
+                        <div id="report-3" class="report-content space-y-6">
+                            <h3 class="text-lg font-black text-slate-800 border-l-4 border-rose-500 pl-3 mb-4">
+                                Dokumen 3: Rubrik Holistik Integratif Multidimensi (JERIS)
+                            </h3>
+                            <div class="bg-rose-50 border border-rose-100 p-4 rounded-xl text-sm text-rose-900 mb-6 shadow-sm">
+                                <p><strong>Falsafah:</strong> Instrumen global bertaraf autentik untuk menilai tahap penguasaan murid menyatupadukan domain Kognitif (teori), Psikomotor (amali/projek Jawi), dan Afektif (sahsiah/akhlak) secara serentak.</p>
+                            </div>
+
+                            <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+                                <table class="w-full text-left text-xs whitespace-nowrap min-w-[900px] styled-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="w-24 text-center">Gred / Skor</th>
+                                            <th class="w-32">Tahap Kualiti</th>
+                                            <th class="w-1/3">Domain Kognitif (Penaakulan)</th>
+                                            <th class="w-1/3">Domain Psikomotor (Amali & Projek)</th>
+                                            <th class="w-1/3">Domain Afektif (Sahsiah)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-slate-100">
+                                        <tr>
+                                            <td class="text-center font-black text-emerald-700 bg-emerald-50">A+ / A / A-<br><span class="text-[9px] font-normal text-emerald-600">(90-100%)</span></td>
+                                            <td class="font-bold text-slate-700">Amat Cemerlang<br><span class="text-[10px] text-slate-400 font-normal">Mastery</span></td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-600"><ul class="list-disc pl-4 space-y-1"><li>Menguasai huraian batas aurat, falsafah pensyariatan & dalil secara syumul & kritis.</li><li>Bebas ralat konsepsi.</li><li>Sintesis idea KBAT sangat matang.</li></ul></td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-600"><ul class="list-disc pl-4 space-y-1"><li>Amali fizikal sempurna & tertib.</li><li>Projek Khat Jawi kemas, berestetika tinggi, bebas ralat ejaan.</li></ul></td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-600"><ul class="list-disc pl-4 space-y-1"><li>Menjelmakan kesedaran spiritual luar biasa (Al-Haya').</li><li>Komitmen mencontohi sunnah.</li><li>Role model utama.</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center font-black text-blue-700 bg-blue-50">B+ / B / B-<br><span class="text-[9px] font-normal text-blue-600">(75-89%)</span></td>
+                                            <td class="font-bold text-slate-700">Cemerlang<br><span class="text-[10px] text-slate-400 font-normal">Proficient</span></td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-600"><ul class="list-disc pl-4 space-y-1"><li>Memahami jelas sempadan aurat & adab.</li><li>Hujah logik dan betul, namun kurang meluas dalam analisis KBAT.</li></ul></td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-600"><ul class="list-disc pl-4 space-y-1"><li>Aplikasi adab betul dan lancar.</li><li>Projek Khat Jawi kreatif, ralat ejaan minimum (<2 ralat).</li></ul></td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-600"><ul class="list-disc pl-4 space-y-1"><li>Kesantunan tekal di sekolah.</li><li>Minat tinggi mencontohi penampilan sunnah secara berdikari.</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center font-black text-amber-700 bg-amber-50">C+ / C<br><span class="text-[9px] font-normal text-amber-600">(60-74%)</span></td>
+                                            <td class="font-bold text-slate-700">Baik<br><span class="text-[10px] text-slate-400 font-normal">Developing</span></td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-600"><ul class="list-disc pl-4 space-y-1"><li>Menyatakan konsep secara literal/hafalan.</li><li>Hujah kurang mampu dikaitkan dgn realiti harian.</li></ul></td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-600"><ul class="list-disc pl-4 space-y-1"><li>Amali asas dipenuhi, agak kaku/perlu bimbingan.</li><li>Khat Jawi sederhana, ralat ejaan ketara (3-5).</li></ul></td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-600"><ul class="list-disc pl-4 space-y-1"><li>Penghayatan sederhana.</li><li>Beradab jika dipantau, belum mandiri.</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center font-black text-orange-700 bg-orange-50">D / E<br><span class="text-[9px] font-normal text-orange-600">(50-59%)</span></td>
+                                            <td class="font-bold text-slate-700">Sederhana<br><span class="text-[10px] text-slate-400 font-normal">Emerging</span></td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-600"><ul class="list-disc pl-4 space-y-1"><li>Pemahaman lemah.</li><li>Kekeliruan ketara antara adat tradisi & syariat mutlak.</li></ul></td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-600"><ul class="list-disc pl-4 space-y-1"><li>Sukar demonstrasi amali, perlukan bimbingan penuh.</li><li>Khat Jawi tidak teratur, banyak ralat ejaan.</li></ul></td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-600"><ul class="list-disc pl-4 space-y-1"><li>Kurang minat penghayatan emosi moral.</li><li>Acuh tak acuh terhadap kekemasan diri.</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center font-black text-red-700 bg-red-50">F<br><span class="text-[9px] font-normal text-red-600">(<50%)</span></td>
+                                            <td class="font-bold text-slate-700">Lemah<br><span class="text-[10px] text-slate-400 font-normal">Incomplete</span></td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-600"><ul class="list-disc pl-4 space-y-1"><li>Gagal kemukakan idea relevan.</li><li>Kandungan kosong / tersasar.</li></ul></td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-600"><ul class="list-disc pl-4 space-y-1"><li>Amali langsung tidak dikuasai.</li><li>Tugasan Jawi tidak siap / plagiat.</li></ul></td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-600"><ul class="list-disc pl-4 space-y-1"><li>Tiada unsur moral/etika.</li><li>Sikap bertentangan adab Islam & enggan bekerjasama.</li></ul></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- REPORT 4: RUBRIK PEMBANGUNAN -->
+                        <div id="report-4" class="report-content space-y-6">
+                            <h3 class="text-lg font-black text-slate-800 border-l-4 border-teal-500 pl-3 mb-4">
+                                Dokumen 4: Rubrik Pembangunan (Formatif)
+                            </h3>
+                            <div class="bg-teal-50 border border-teal-100 p-4 rounded-xl text-sm text-teal-900 mb-6 shadow-sm">
+                                <p><strong>Matlamat Formatif:</strong> Mendiagnosis kedudukan murid dalam lengkung pembelajaran. Memberikan maklum balas membina (scaffolding) bagaimana murid boleh beralih dari satu tahap ke tahap yang lebih tinggi.</p>
+                            </div>
+
+                            <div class="space-y-8" id="rubrik-pembangunan-container">
+                                <!-- Injected via JS -->
+                            </div>
+                        </div>
+
+                        <!-- REPORT 5: TAHAP PENGUASAAN (TP) -->
+                        <div id="report-5" class="report-content space-y-6">
+                            <h3 class="text-lg font-black text-slate-800 border-l-4 border-fuchsia-500 pl-3 mb-4">
+                                Dokumen 5: Penetapan & Pembahagian Tahap Penguasaan (TP)
+                            </h3>
+                            
+                            <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm mb-6">
+                                <table class="w-full text-left text-xs whitespace-nowrap min-w-[900px] styled-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="w-16 text-center">TP</th>
+                                            <th class="w-1/4">Tafsiran Umum DSKP</th>
+                                            <th class="w-2/5">Indikator Spesifik Prestasi Murid (SK 6.1)</th>
+                                            <th class="w-auto">Kaedah & Rujukan Instrumen</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-slate-100">
+                                        <tr>
+                                            <td class="text-center font-black text-slate-400 bg-slate-50 text-lg">1</td>
+                                            <td class="whitespace-normal text-slate-700 font-medium">Mengingat perkara asas tentang ilmu Adab.</td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-600"><ul class="list-disc pl-4 space-y-1"><li>Menyatakan definisi aurat dari segi istilah syarak.</li><li>Menyatakan hukum menutup aurat bagi Muslim baligh.</li></ul></td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-500 text-[11px]"><ul class="list-disc pl-4"><li>Lisan: Soal jawab spontan.</li><li>Bertulis: Soalan 1 & 2 (Objektif).</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center font-black text-slate-500 bg-slate-100 text-lg">2</td>
+                                            <td class="whitespace-normal text-slate-700 font-medium">Memahami tentang ilmu Adab.</td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-600"><ul class="list-disc pl-4 space-y-1"><li>Menjelaskan ciri pakaian lelaki & perempuan.</li><li>Menjelaskan terjemahan dalil naqli (al-Ahzab: 59).</li></ul></td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-500 text-[11px]"><ul class="list-disc pl-4"><li>Lisan: Membaca terjemahan.</li><li>Bertulis: Soalan 3, 4, 5 & 6 (Objektif).</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center font-black text-slate-600 bg-slate-200 text-lg">3</td>
+                                            <td class="whitespace-normal text-slate-700 font-medium">Mengaplikasi tentang ilmu Adab.</td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-600"><ul class="list-disc pl-4 space-y-1"><li>Menghafaz dan melafazkan doa berpakaian.</li><li>Memulakan adab berpakaian dengan tertib betul.</li></ul></td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-500 text-[11px]"><ul class="list-disc pl-4"><li>Pemerhatian: Amali menyarung pakaian.</li><li>Bertulis: Soalan 7 & 8 (Objektif).</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center font-black text-emerald-500 bg-emerald-50 text-lg">4</td>
+                                            <td class="whitespace-normal text-slate-700 font-medium">Menganalisis tentang ilmu Adab.</td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-600"><ul class="list-disc pl-4 space-y-1"><li>Menganalisis kesalahan berpakaian (ketat/belah).</li><li>Menganalisis kepentingan had aurat pd maruah/keselamatan.</li></ul></td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-500 text-[11px]"><ul class="list-disc pl-4"><li>Bertulis: Soalan 9, 10, 11 & 12 (KBAT Struktur).</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center font-black text-indigo-500 bg-indigo-50 text-lg">5</td>
+                                            <td class="whitespace-normal text-slate-700 font-medium">Menilai tentang ilmu Adab dan mengamalkan secara beradab.</td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-600"><ul class="list-disc pl-4 space-y-1"><li>Menilai fesyen semasa, merangka dialog nasihat.</li><li>Menilai peribadi Nabi utk diteladani.</li></ul></td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-500 text-[11px]"><ul class="list-disc pl-4"><li>Bertulis: Soalan 13 & 14 (Esei Menilai).</li><li>Pemerhatian harian pemakaian murid.</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center font-black text-amber-500 bg-amber-50 text-lg">6</td>
+                                            <td class="whitespace-normal text-slate-700 font-medium">Merumus ilmu Adab dan mengamalkan secara istiqamah (Role Model).</td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-600"><ul class="list-disc pl-4 space-y-1"><li>Merumus impak abaikan doa jangka panjang.</li><li>Berpenampilan bersih, kemas, istiqamah bersunnah.</li><li>Menghasilkan projek penulisan Jawi tematik.</li></ul></td>
+                                            <td class="whitespace-normal leading-relaxed text-slate-500 text-[11px]"><ul class="list-disc pl-4"><li>Bertulis: Soalan 15 (Esei).</li><li>Portfolio: Projek Khat Jawi.</li></ul></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- REPORT 6: ISU SEMASA -->
+                        <div id="report-6" class="report-content space-y-6">
+                            <h3 class="text-lg font-black text-slate-800 border-l-4 border-cyan-500 pl-3 mb-6">
+                                Dokumen 6: Isu Semasa Pentaksiran & Solusi Integratif
+                            </h3>
+                            
+                            <div class="space-y-4" id="isu-container">
+                                <!-- Injected via JS -->
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Modal for Image Zoom -->
+    <div id="imageModal" class="fixed inset-0 bg-black/80 z-[100] hidden items-center justify-center p-4 transition-opacity duration-300" onclick="closeModal()">
+        <div class="bg-white p-4 rounded-lg shadow-2xl max-w-4xl max-h-[90vh] relative" onclick="event.stopPropagation()">
+            <img id="modalImage" src="" alt="Gambar Diperbesar" class="object-contain max-w-full max-h-[85vh]">
+            <button onclick="closeModal()" class="absolute -top-4 -right-4 bg-white text-slate-800 rounded-full w-10 h-10 flex items-center justify-center shadow-lg hover:bg-red-500 hover:text-white transition-all">
+                <i class="fa-solid fa-times text-xl"></i>
+            </button>
+        </div>
+    </main>
+
+    <script>
+        // Data Soalan Objektif (Bahagian A) - Kept original
+        const objektifData = [
+            { id: 1, sp: "6.1.1", aras: "Mengingat (Mudah)", qRumi: "Apakah maksud aurat dari segi istilah syarak?", qJawi: "اڤاكه مقصود عورة دري سڬي ايستيله شرع؟", optsRumi: {A:"Bebas ditunjukkan mengikut keselesaan.", B:"Wajib ditutup dan tidak boleh didedahkan.", C:"Pakaian yang cantik dan mahal.", D:"Perhiasan khusus untuk majlis perkahwinan."}, optsJawi: {A:"بيبس دتونجوقكن مڠيكوت كسليساءن.", B:"واجب دتوتوڤ دان تيدق بوليه دددهكن.", C:"ڤاكاين يڠ چنتيق دان مهال.", D:"ڤرهياسن خصوص اونتوق مجليس ڤركهوينن."}, ans: "B", reason: "Takrifan syarak yang sahih bagi tuntutan menutup aurat." },
+            { id: 2, sp: "6.1.1", aras: "Mengingat (Mudah)", qRumi: "Apakah hukum menutup aurat bagi Muslim baligh?", qJawi: "اڤاكه حكوم منوتوڤ عورة باڬي مسلم بالغ؟", optsRumi: {A:"Sunat muakkad", B:"Makruh", C:"Wajib", D:"Harus"}, optsJawi: {A:"سنة مؤكد", B:"مكروه", C:"واجب", D:"هاروس"}, ans: "C", reason: "Hukum asal menutup aurat ialah WAJIB." },
+            { id: 3, sp: "6.1.2", aras: "Mengaplikasi (Sederhana)", qRumi: "Potongan ayat Surah al-Ahzab (ayat 59) yang mengandungi perintah melabuhkan pakaian (jilbab)?", qJawi: "ڤوتوڠن اية سورة الاحزاب يڠ مڠندوڠي ڤرينته ملابوهكن ڤاكاين؟", optsRumi: {A:"ذَٰلِكَ أَدْنَىٰ أَنْ يُعْرَفْنَ", B:"يَا أَيُّهَا النَّبِيُّ قُلْ لِأَزْوَاجِكَ", C:"يُدْنِينَ عَلَيْهِنَّ مِنْ جَلَابِيبِهِنَّ", D:"فَلَا يُؤْذَيْنَ ۗ"}, optsJawi: {A:"ذَٰلِكَ أَدْنَىٰ أَنْ يُعْرَفْنَ", B:"يَا أَيُّهَا النَّبِيُّ قُلْ لِأَزْوَاجِكَ", C:"يُدْنِينَ عَلَيْهِنَّ مِنْ جَلَابِيبِهِنَّ", D:"فَلَا يُؤْذَيْنَ ۗ"}, ans: "C", reason: "Yudnina 'alaihinna min jalabibihinna = melabuhkan jilbab mereka." },
+            { id: 4, sp: "6.1.2", aras: "Memahami (Mudah)", qRumi: "Perintah kepada wanita beriman berkaitan pakaian mereka (Surah al-Ahzab: 59)?", qJawi: "ڤرينته كڤد وانيتا برايمان بركاءيتن ڤاكاين مريك؟", optsRumi: {A:"Melabuhkan jilbab ke seluruh tubuh.", B:"Memakai pakaian berwarna-warni.", C:"Memakai perhiasan emas yang banyak.", D:"Memilih pakaian ketat."}, optsJawi: {A:"ملابوهكن جلباب كسلوروه توبوه.", B:"مماكاي ڤاكاين برورنا-ورني.", C:"مماكاي ڤرهياسن امس يڠ باڽق.", D:"مميليه ڤاكاين كتت."}, ans: "A", reason: "Maksud tersirat perintah melabuhkan jilbab untuk kesopanan." },
+            { id: 5, sp: "6.1.3", aras: "Mengingat (Mudah)", qRumi: "Ciri pakaian lelaki Muslim menepati syarak di tempat awam?", qJawi: "چيري ڤاكاين للاكي مسلم منڤتي شرع دتمڤت عوام؟", optsRumi: {A:"Baju tanpa lengan, seluar pendek.", B:"Diperbuat daripada sutera tulen.", C:"Bersih, longgar, menutupi pusat hingga lutut.", D:"Nipis menampakkan kulit."}, optsJawi: {A:"باجو تنڤا لڠن، سلوار ڤينديق.", B:"دڤربوات درڤد سوترا تولين.", C:"برسيه، لوڠڬر، منوتوڤي ڤوست هيڠڬ لوتوت.", D:"نيڤيس منمڤقكن كوليت."}, ans: "C", reason: "Batas aurat lelaki ialah dari pusat hingga lutut." },
+            { id: 6, sp: "6.1.3", aras: "Memahami (Mudah)", qRumi: "Mengapa dilarang memakai pakaian nipis/jarang?", qJawi: "مڠاپاكه دلارڠ مماكاي ڤاكاين نيڤيس/جارڠ؟", optsRumi: {A:"Kain mudah terkoyak.", B:"Tidak melindungi cuaca sejuk.", C:"Menampakkan warna kulit aurat (batal fungsi tutup).", D:"Tidak bergaya."}, optsJawi: {A:"كاءين موده تركويق.", B:"تيدق مليندوڠي چواچ سجوق.", C:"منمڤقكن ورنا كوليت عورة.", D:"تيدق برڬايا."}, ans: "C", reason: "Pakaian jarang gagal memenuhi fungsi asas menutup." },
+            { id: 7, sp: "6.1.3", aras: "Memahami (Mudah)", qRumi: "Adab berpakaian yang betul sebelum keluar rumah.", qJawi: "ادب برڤاكاين يڠ بتول سبلوم كلوار رومه.", optsRumi: {A:"Dahulu anggota kiri.", B:"Membaca basmalah dan doa.", C:"Pakaian paling menyerlah.", D:"Minyak wangi berlebihan."}, optsJawi: {A:"دهولو اڠڬوتا كيري.", B:"ممباچ بسملة دان دعاء.", C:"ڤاكاين ڤاليڠ مڽرله.", D:"ميڽق واڠي برلبيهن."}, ans: "B", reason: "Amalan sunnah mengutamakan zikir/doa untuk keberkatan." },
+            { id: 8, sp: "6.1.4", aras: "Memahami (Mudah)", qRumi: "Tujuan membaca doa memakai pakaian baharu?", qJawi: "توجوان ممباچ دعاء مماكاي ڤاكاين بهارو؟", optsRumi: {A:"Tanda syukur dan perlindungan syaitan.", B:"Supaya kawan menyedari baju baharu.", C:"Memastikan pakaian sentiasa bersih.", D:"Syarat sah solat."}, optsJawi: {A:"تندا شكور دان ڤرليندوڠن شيطان.", B:"سڤايا كاون مڽدري باجو بهارو.", C:"مماستيكن ڤاكاين سنتياس برسيه.", D:"شرط صح صلاة."}, ans: "A", reason: "Refleksi rasa syukur dan mohon peliharaan ilahi." },
+            { id: 9, sp: "6.1.5", aras: "Memahami (Mudah)", qRumi: "Tindakan Fatimah memakai pakaian tebal menutup seluruh tubuh (kecuali muka/tapak tangan) menunjukkan...", qJawi: "تيندقن فاطمة مماكاي ڤاكاين تبل منوتوڤ سلوروه توبوه...", optsRumi: {A:"Berasa sejuk di pasar raya.", B:"Menunjuk-nunjuk koleksi.", C:"Mengamalkan adab wanita Muslimah.", D:"Mengikut trend semasa."}, optsJawi: {A:"براس سجوق د ڤاسر راي.", B:"منونجوق-نونجوق كوليكسي.", C:"مڠعملكن ادب وانيتا مسلمة.", D:"مڠيكوت تريند سماس."}, ans: "C", reason: "Fatimah patuh kepada tuntutan syarak sepenuhnya." },
+            { id: 10, sp: "6.1.5", aras: "Menganalisis (Sederhana)", qRumi: "Baju kurung Aminah cantik tapi belahan tinggi menampakkan betis ketika berjalan. Mengapa tidak menepati syarak?", qJawi: "باجو كوروڠ امينة چنتيق تاڤي بلاهن تيڠڬي منمڤقكن بتيس...", optsRumi: {A:"Fabrik kapas murah.", B:"Warna tidak sepadan tudung.", C:"Belahan mendedahkan aurat (betis).", D:"Aminah tidak sopan berjalan."}, optsJawi: {A:"فبريك كاڤس موره.", B:"ورنا تيدق سڤادن تودوڠ.", C:"بلاهن منددهكن عورة (بتيس).", D:"امينة تيدق سوڤن برجالن."}, ans: "C", reason: "Reka bentuk pakaian gagal menyembunyikan bahagian aurat." }
+        ];
+
+        // Data Esei (S13 - S16)
+        const eseiData = [
+            { id: 13, sp: "6.1.6", aras: "Sederhana / Menganalisis", qRumi: "Rumuskan kepentingan dan impak positif mengamalkan pemakaian yang menepati syarak dalam menjaga keselamatan diri serta maruah seorang murid Tahun 4.", qJawi: "روموسكن كڤنتيڠن دان ايمڤک ڤوزيتيف مڠعملكن ڤماكاين يڠ منڤتي شرع دالم منجاڬ كسلامتن ديري سرتا مرواه سأورڠ موريد تاهون 4.", ansRumi: "Kepentingan keselamatan: Mengelakkan pandangan liar/gangguan. (2m)\nKepentingan maruah: Membina peribadi mulia/dihormati rakan. (2m)", ansJawi: "كڤنتيڠن كسلامتن: مڠيلقكن ڤندڠن ليار/ڬڠڬوان. \nكڤنتيڠن مرواه: ممبينا ڤريبادي موليا/دحرمتي راكن." },
+            { id: 14, sp: "6.1.5", aras: "Sukar / Menilai", qRumi: "Rakan memakai pakaian ketat kerana trend. Nilaikan tindakan tersebut dan berikan satu nasihat berhikmah.", qJawi: "راكن مماكاي ڤاكاين كتت كران تريند. نيلايكن تيندقن ترسبوت دان بريكن ساتو نصيحة برحكمة.", ansRumi: "Tindakan: Salah kerana melanggar batas aurat syarak (2m).\nNasihat: Bahasa lembut - 'Kita kelihatan lebih dihormati jika menutup aurat mencari redha Allah' (2m).", ansJawi: "تيندقن: ساله كران ملڠڬر باتس عورة شرع. \nنصيحة: بهاس لمبوت مڠاجق كڤد كرضاءن الله." },
+            { id: 15, sp: "6.1.7", aras: "Sukar / Menilai", qRumi: "Bagaimanakah anda boleh mencontohi sunnah Rasulullah SAW (kemas, sederhana) dalam berpakaian secara istiqamah?", qJawi: "باڬايماناكه اندا بوليه منچونتوهي سنة رسول الله SAW دالم عملن برڤاكاين سهارين سچارا استقامة؟", ansRumi: "Kebersihan: Mencuci & menggosok baju sekolah (2m).\nKesederhanaan: Memakai rekaan ringkas/elak bangga jenama mahal (2m).", ansJawi: "كبرسيهن: منچوچي دان مڠڬوسوق باجو سكوله. \nكسدرهاناءن: مميليه باجو ريڠكس دان ايلق ڤمبذيرن." },
+            { id: 16, sp: "6.1.4", aras: "Sukar / Menilai", stimulus: "stimulus.png", qRumi: "Berdasarkan rajah dan situasi di atas, Syamil terburu-buru dan tidak membaca doa berpakaian. Berikan pandangan anda tentang kesan buruk mengabaikannya secara berterusan.", qJawi: "برداسركن راجه دان سيتواسي دأتس، شميل تربورو-بورو دان تيدق ممباچ دعاء برڤاكاين. بريكن ڤنداڠن اندا تنتڠ كسن بوروق مڠابايكنڽ سچارا برتروسن.", ansRumi: "1. Kehilangan barakah (keberkatan). 2. Mudah terdedah gangguan syaitan. 3. Jiwa gelisah/hilang fokus. 4. Hilang rasa syukur. (Pilih mana-mana relevan = 4m).", ansJawi: "١. كهيلڠن بركة دالم كهيدوڤن كران ستياڤ ڤربواتن يڠ تيدق دأوالي دڠن نام الله اكن ترڤوتوس كبركتنڽ.\n٢. توبوه بادن موده تردده كڤد ڬڠڬوان مخلوق هالوس (شيطان) كران تيادا بينتيڠ ڤرليندوڠن روحاني.\n٣. جيوا اكن موده براس ڬليسه دان هيلڠ فوكوس عاقبة مڠتڤيكن ذكر كڤد الله.\n٤. مڠيكيس راس شكور ترهادڤ نعمت ڤاكاين يڠ الله كورنياكن اونتوق مليندوڠي توبوه." }
+        ];
+
+        // Skema Ringkas (Tab 4) - Kept original
+        const rubricData = [
+            { id: 13, tRumi: "S13: Rumusan Keselamatan & Maruah (4.0m)", tJawi: "س13: روموسن كسلامتن دان مرواه", f: "Keselamatan: Pakaian longgar halang pandangan liar. (2.0m)", h: "Maruah: Membina peribadi mulia & dihormati rakan. (2.0m)", err: "Jawapan fizikal sahaja cth: 'sebab sejuk'. (Max 1.0m)" },
+            { id: 14, tRumi: "S14: Nilaikan Trend Fesyen (4.0m)", tJawi: "س14: نيلاي تريند فيشين", f: "Tindakan: Salah & haram dedah bentuk aurat (2.0m).", h: "Nasihat: Kata pemujukan lembut penuh kasih sayang (2.0m).", err: "Menghukum/kasar cth: 'Masuk neraka'. (Tolak markah Nasihat 0m)." },
+            { id: 15, tRumi: "S15: Aplikasi Sunnah Nabi (4.0m)", tJawi: "س15: اڤليكاسي سنة نبي", f: "Tindakan Bersih: Cuci, gosok baju sendiri + niat (2.0m).", h: "Tindakan Sederhana: Elak jenama mahal cegah riak (2.0m).", err: "Cakap umum cth: 'ikut nabi' (Max 1.0m)." },
+            { id: 16, tRumi: "S16: Kesan Abaikan Doa (4.0m)", tJawi: "س16: كسن اباي دعاء", f: "Spiritual: Hilang barakah & mudarat syaitan (2.0m).", h: "Mental: Jiwa gelisah & kufur nikmat (2.0m).", err: "Tiada rantaian KBAT rohani (0.0m)." }
+        ];
+
+        // NEW DATA FOR TAB 5 (Laporan Lengkap)
+        
+        // Data Laporan 1: Analisis Khas Instrumen
+        const analisisDataObjektif = [
+            { id: 1, sp: "SP 6.1.1", kognitif: "Mengingat (C1) / Mudah", konstruk: "Menguji recall takrifan aurat dari segi istilah syarak mengikut buku teks tanpa manipulasi data.", unik: "Berfokus kpd pemahaman konsep substantif, membezakannya dgn S2 (status pensyariatan).", alert: "Murid sering keliru dgn aspek fizikal kosmetik (Pilihan C).", intervensi: "Gunakan peta buih I-Think pisahkan takrifan adat vs syarak." },
+            { id: 2, sp: "SP 6.1.1", kognitif: "Mengingat (C1) / Mudah", konstruk: "Mengecam status hukum taklifi tanpa perlu selesaikan konflik moral.", unik: "Menetapkan asas teologi (menutup aurat bukan lifestyle choice, tapi fardhu).", alert: "Pengaruh ungkapan sosial 'janji hati baik' bawa kpd jawapan D (Harus).", intervensi: "Simulasi 'Kembara Baligh' jelaskan fardhu ain." },
+            { id: 3, sp: "SP 6.1.2", kognitif: "Mengaplikasi (C3) / Sederhana", konstruk: "Pengecaman teks (textual recognition) Al-Quran frasa arahan fizikal jilbab (al-Ahzab:59).", unik: "Mencabar lisan-ke-makna praktikal. Mengelak hafazan tanpa faham arahan.", alert: "Hafal hujung ayat (nada biasa didengar) akan pilih sambungan ayat (Pilihan D).", intervensi: "Ulang dwi-bahasa guna kad imbasan petakan frasa dgn tindakan." },
+            { id: 4, sp: "SP 6.1.2", kognitif: "Memahami (C2) / Mudah", konstruk: "Menterjemah wahyu kpd kefahaman konseptual bentuk fizikal diperintahkan.", unik: "Pelengkap S3 (elak hafal bunyi tanpa faham tindakan).", alert: "Terpengaruh trend 'Muslimah moden' baju lengan panjang tapi ketat (Pilihan D).", intervensi: "Aktiviti 'Melukis Fesyen Syar'i' betul persepsi fesyen." },
+            { id: 5, sp: "SP 6.1.3", kognitif: "Mengingat (C1) / Mudah", konstruk: "Recall had aurat lelaki (pusat-lutut) mengikut Mazhab Syafi'i.", unik: "Standard fizikal spesifik jantina sblm keluar rumah.", alert: "Anggap seluar sukan pendek dimaafkan atas tiket 'bersukan' (Pilihan A).", intervensi: "Guna boneka pakaian (dressing dolls) latih pakaian riadah." },
+            { id: 6, sp: "SP 6.1.3", kognitif: "Memahami (C2) / Mudah", konstruk: "Hubungan sebab-akibat larangan fabrik nipis walau tutup tubuh teoretikal.", unik: "Uji 'falsafah fungsi' pakaian sbg penghalang bayang, bukan balutan semata.", alert: "Alasan teknikal cuaca sejuk (Pilihan B) kerana pandangan sempit utiliti.", intervensi: "Eksperimen pencahayaan fabrik depan lampu suluh (transparansi)." },
+            { id: 7, sp: "SP 6.1.3", kognitif: "Memahami (C2) / Mudah", konstruk: "Klasifikasi tindakan sebelum keluar rumah (sunnah vs adat/riak).", unik: "Fasa persediaan dihubung dgn perlindungan spiritual sblm interaksi luar.", alert: "Keliru sunat mendahulu anggota (Pilihan A) terbalik dgn menanggalkan.", intervensi: "Role play simulasi 'Pintu Keluar Rumah'." },
+            { id: 8, sp: "SP 6.1.4", kognitif: "Memahami (C2) / Mudah", konstruk: "Kefahaman dimensi spiritual / objektif perlindungan doa berpakaian.", unik: "Jajarkan amalan psikomotor (pakai) dgn rohani (syukur/perlindung).", alert: "Anggap doa sbg bacaan tradisi (Pilihan C - bersih fizikal).", intervensi: "Nasyid doa berpakaian ulas makna perkataan." },
+            { id: 9, sp: "SP 6.1.5", kognitif: "Memahami (C2) / Mudah", konstruk: "Terjemah situasi watak patuh syarak di pasar raya kpd aplikasi adab.", unik: "Role model wanita Muslimah dlm ruang sosial moden.", alert: "Alasan pragmatik suhu pasar raya sejuk (Pilihan A), abai motif ibadah.", intervensi: "Sesi analisis fesyen kontemporari 'Gaya Fatimah ke Pasar Raya'." },
+            { id: 10, sp: "SP 6.1.5", kognitif: "Menganalisis (C4) / Sederhana", konstruk: "Kesan kelemahan (hidden flaw) rekaan baju kurung belah tggi masa jalan.", unik: "Kritis jgn terpedaya nama 'Baju Kurung' jika design abai fungsi kinetik.", alert: "Fokus estetika (Pilihan B - tudung tak padan).", intervensi: "Kajian kes cari 'Ralat Patuh Syarak' dlm majalah fesyen." }
+        ];
+
+        const analisisDataSubjektif = [
+            { id: 11, format: "Struktur (Gariskan)", kognitif: "Mengaplikasi (C3) / Sederhana", analisis: "S1(Danial): longgar (lindungi aurat lelaki masa aktif). S2(Aina): tebal (halang cahaya). S3(Haziq): kanan (sunnah bersih). S4(Sarah): menjahit (moral agency reaktif). S5(Luqman): basmalah (zikir asas).", alert: "Jika garis 2 jawapan (ragu-ragu), 0 markah bg sub-item tsb.", intervensi: "Bina senarai semak 'Pakaian Harian' tampal di almari." },
+            { id: 12, format: "Isi Tempat Kosong", kognitif: "Mengaplikasi (C3) / Sederhana", analisis: "K1: sederhana (elak syuhrah/riak). K2: mengibas (keselamatan haiwan berbisa). K3: bersih (tuntutan iman). K4: syukur (iktiraf kurniaan).", alert: "Terima ejaan Rumi/Jawi ralat minor (cth: 'sekur') janji bunyi & maksud kekal.", intervensi: "Kempen 'Minggu Penampilan Kemas' di sekolah." },
+            { id: 13, format: "Esei Pendek", kognitif: "Menganalisis (C4) / Sederhana", analisis: "Keselamatan: Pakaian longgar halang pandangan liar. Maruah: Pakaian sopan bina identiti dihormati di sekolah.", alert: "Alasan duniawi semata-mata (cth: tak digigit nyamuk) max 1.0m (abai roh moral).", intervensi: "Latihan 'Fikir & Pautkan' (keselamatan = maruah)." },
+            { id: 14, format: "Esei Menilai", kognitif: "Menilai (C5) / Sukar", analisis: "Penilaian: Tindakan salah/haram dedah aurat. Dialog: Bahasa lembut, pengaruhi jiwa, tak menghukum.", alert: "Guna bahasa kesat/menghukum (cth: 'Masuk neraka') tolak markah Dialog (0.0m).", intervensi: "Latihan simulasi 'Bicara Sahabat' dlm kelas." },
+            { id: 15, format: "Esei Pelan", kognitif: "Menilai (C5) / Sukar", analisis: "Kebersihan: Tindakan spesifik (basuh baju) + niat sunnah. Sederhana: Elak baju jenama + elak riak.", alert: "Jawapan pasif ('ikut Nabi') tanpa tindakan fizikal konkrit max 1.0m.", intervensi: "Jurnal 'Penampilan Sekolah' secara berkala." },
+            { id: 16, format: "Esei Unjuran", kognitif: "Menilai (C5) / Sukar", analisis: "Spiritual: Hilang barakah kerja harian. Emosi/Perlindungan: Mudah hasutan syaitan, gelisah.", alert: "Hanya kesan fizikal (cth: lambat ke sekolah / baju koyak) max 0.0m bg impak spiritual.", intervensi: "Cerita teladan 'Keberkatan vs Kebinasaan' kesan doa." }
+        ];
+
+        const rubrikMikroData = [
+            {
+                id: 13, tRumi: "S13: Kepentingan & Impak", f: "Keselamatan / Maruah (1.0m) - Nyata salah satu secara munasabah.", h: "Huraian KBAT (2.0m) - Hubungan sebab-akibat longgar cegah jenayah/bina maruah.", i: "Impak (1.0m) - Mengaitkan kesopanan dengan identiti jati diri."
+            },
+            {
+                id: 14, tRumi: "S14: Nilaikan Trend Fesyen", f: "Fakta Penilaian (1.0m) - Jelas nyatakan salah & kaitkan dgn aurat.", h: "Huraian & Dialog (2.0m) - Justifikasi munasabah, dialog lembut & pujukan.", i: "Impak (1.0m) - Mengaitkan teguran dengan syariat/keredaan Allah."
+            },
+            {
+                id: 15, tRumi: "S15: Pelan Tindakan Sunnah", f: "Fakta Amalan (1.0m) - Menyebut >2 ciri (kemas, bersih, sederhana).", h: "Huraian (2.0m) - Menterjemah kpd fizikal harian (gosok baju, cuci kasut).", i: "Impak (1.0m) - Menautkan amalan dgn niat cegah penyakit hati (riak)."
+            },
+            {
+                id: 16, tRumi: "S16: Kesan Abaikan Doa", f: "Fakta Kesan (1.0m) - Kehilangan barakah / mudah gelisah.", h: "Huraian (2.0m) - Menerangkan ketiadaan benteng rohani mudahkan syaitan.", i: "Impak (1.0m) - Komitmen zikir sebagai intervensi masa depan."
+            }
+        ];
+
+        const rubrikPembangunanData = [
+            {
+                id: 13, tajuk: "S13: Rumusan Kepentingan",
+                t1: "Fokus luaran/estetika ('nampak cantik').", t2: "Hanya 1 aspek tanpa imbangan konsep.", t3: "Sebut 2 aspek (selamat/maruah) tapi literal.", t4: "Sintesis idea matang, hubung longgar dgn impak sosial sekolah."
+            },
+            {
+                id: 14, tajuk: "S14: Nilaikan Fesyen & Dialog",
+                t1: "Sokong fesyen/neutral atas tiket hak.", t2: "Kata salah tapi tiada hukum.", t3: "Hukum ada tapi dialog kaku/arahan.", t4: "Dialog berhikmah, persuasif, dakwah Rasulullah (kasih sayang)."
+            },
+            {
+                id: 15, tajuk: "S15: Pelan Mencontohi Sunnah",
+                t1: "Salin sirah Nabi (sejarah purba).", t2: "Teoretikal umum ('saya nak ikut Nabi').", t3: "Tindakan fizikal tapi tiada niat sunnah.", t4: "Tindakan konkrit disinergikan dgn niat hindar riak."
+            },
+            {
+                id: 16, tajuk: "S16: Kesan Abai Doa",
+                t1: "Kesan fizikal ('baju koyak').", t2: "Sebut kesan spiritual umum.", t3: "Huraian kesan logik tapi tiada intervensi.", t4: "Huraian runtuh benteng rohani + kemuka intervensi kendiri praktikal."
+            }
+        ];
+
+        const isuSemasaData = [
+            {
+                isu: "Kualiti dan Kredibiliti Pentaksiran", detailIsu: "● Kebergantungan kepada Hafalan (Aras Rendah): Kebanyakan instrumen masih tertumpu kepada ujian hafalan berbanding kefahaman mendalam.\n● Ketidakseragaman Standard (Ralat Penskoran): Perbezaan standard pemberian markah antara guru akibat ketiadaan rubrik yang objektif.\n● Instrumen yang Kurang Sah (Validity): Soalan digubal tanpa merujuk DSKP atau JSU.", solusi: "Penjajaran Konstruk, Nisbah Aras & Skema Mikro", detailSolusi: "1. Penjajaran Konstruk melalui JSU yang Sah: Kit ini dibina berasaskan JSU yang teliti mengikut DSKP, menjamin kesahan kandungan.\n2. Keseimbangan Nisbah Aras Kesukaran: Kit menstrukturkan soalan dengan nisbah seimbang (8 Mudah, 4 Sederhana, 3 Sukar) untuk menguji dari peringkat mengingat hingga menilai.\n3. Mengurangkan Ralat Penskoran dengan Skema Mikro: Kit dilengkapi Skema Mikro yang memisahkan agihan markah (Fakta, Huraian, Nilai) untuk menyeragamkan pemarkahan."
+            },
+            {
+                isu: "Integriti dalam Urus Tadbir Pengurusan Peperiksaan", detailIsu: "● Sikap \"Gred-Inflation\" (Melambungkan Markah): Kecenderungan memanipulasi markah demi mengejar KPI sekolah.\n● Konflik Kepentingan dalam Penandaan: Guru memeriksa kertas kelas sendiri tanpa semakan silang, membuka ruang kepada sikap pilih kasih (bias).", solusi: "Sistem Rujukan Terbuka (PBD) & Panduan Penandaan Silang", detailSolusi: "1. Sistem Rujukan Standard Prestasi Terbuka (PBD): Dokumen Penetapan TP memaparkan indikator dan bukti pentaksiran (nombor soalan) secara telus, mematikan unsur manipulasi kerana setiap gred boleh diaudit.\n2. Panduan Penandaan Silang (Cross-Marking): Rubrik Analitik Super Terperinci mengurangkan subjektiviti, memudahkan penandaan silang oleh ahli panitia dan memelihara integriti."
+            },
+            {
+                isu: "Pentaksiran Murid Inklusif dan Berkeperluan Khas", detailIsu: "● Satu Instrumen Standard untuk Semua: MBPK dipaksa menduduki ujian yang sama format dan arasnya dengan murid tipikal.\n● Kekurangan Fleksibiliti Penilaian Amali: Penilaian amali yang rigid menyukarkan MBPK dengan kekangan motor.", solusi: "Konsep \"Rukhsah\" & Kepelbagaian Medium", detailSolusi: "1. Penerapan Konsep \"Rukhsah\" dalam Rubrik Holistik: Jika murid mempunyai kekangan fizikal, penilaian dibuat berdasarkan niat dan usaha terbaik mereka, bukan kesempurnaan motor halus.\n2. Kepelbagaian Medium Pentaksiran (Dual-Code Stimulus): Penggunaan stimulus dwi-kod (gambar + teks) membantu murid dengan cabaran literasi memahami soalan melalui tafsiran visual."
+            },
+            {
+                isu: "Penilaian Holistik Menurut Perspektif Islam", detailIsu: "● Keutamaan Melampau pada Gred Kognitif (Exam-Oriented): Murid cemerlang di atas kertas tetapi gagal mempraktikkan adab dalam kehidupan.\n● Kesukaran Mengukur Aspek Afektif (Sahsiah): Guru kekangan instrumen untuk mengukur domain rohani dan akhlak secara sistematik.", solusi: "Integrasi Domain JERI & Alat Perekodan Formatif", detailSolusi: "1. Integrasi Domain JERI: Rubrik Holistik menyepadukan penilaian kognitif (dalil), psikomotor (amali), dan afektif (sifat malu).\n2. Alat Perekodan Formatif Berterusan: Senarai Semak PBD menjejaki perkembangan watak murid. Penentuan TP 5 & TP 6 memerlukan bukti pemerhatian tingkah laku, bukan gred peperiksaan semata-mata."
+            },
+            {
+                isu: "KBAT dalam Pentaksiran Pendidikan Islam", detailIsu: "● Jawapan Murid yang Stereotaip: Murid kerap memberikan jawapan KBAT yang klise tanpa hujah mendalam.\n● Isu Ketidakseragaman Pemeriksaan Skrip: Konflik keadilan penandaan antara guru yang berpegang pada skema rigid dengan yang menerima logik murid.", solusi: "Stimulus Autentik & Skema Terbuka Terkawal", detailSolusi: "1. Penyediaan Stimulus Autentik Kontemporari: Soalan KBAT dibina berpandukan stimulus realistik (cth: S13 - dilema pakaian ketat) untuk mencabar murid berfikir secara bermakna.\n2. Skema Terbuka yang Terkawal: Prinsip ditetapkan bahawa mana-mana hujah murid yang logik, relevan, dan tidak bercanggah dengan akidah adalah layak menerima markah penuh, menjamin keadilan."
+            }
+        ];
+
+
+        // State Global
+        let isJawiGlobal = false;
+        let selectedAnswers = {};
+
+        // Inisialisasi Apabila Window Load
+        window.onload = function() {
+            renderFormulas();
+            renderObjektif();
+            renderEsei();
+            renderSkemaRingkas();
+            
+            // Tab 5 Renders
+            renderAnalisisInstrumen();
+            renderRubrikMikroReport();
+            renderRubrikPembangunan();
+            renderIsuSemasa();
+        };
+
+        // Render Formula KaTeX
+        function renderFormulas() {
+            const form1 = "\\text{Peratusan} = \\frac{\\text{0.24 Jam}}{\\text{2.00 Jam}} \\times 100\\% = 12\\%";
+            const form2 = "\\text{Kiraan Item} = \\frac{12\\%}{100\\%} \\times 16 \\text{ Item} = 1.92 \\approx 2 \\text{ Item}";
+            katex.render(form1, document.getElementById('form1'), { throwOnError: false, displayMode: true });
+            katex.render(form2, document.getElementById('form2'), { throwOnError: false, displayMode: true });
+        }
+
+        // Tukar Bahasa Rumi / Jawi
+        function toggleLanguage() {
+            isJawiGlobal = !isJawiGlobal;
+            const btnText = document.getElementById('langText');
+            btnText.innerText = isJawiGlobal ? "Tukar Rumi" : "Mod Jawi (جاوي)";
+            
+            // Toggle Display
+            document.querySelectorAll('.lang-rumi').forEach(el => { el.style.display = isJawiGlobal ? 'none' : 'block'; });
+            document.querySelectorAll('.lang-jawi').forEach(el => { el.style.display = isJawiGlobal ? 'block' : 'none'; });
+        }
+
+        // Tukar Tab Utama
+        function openTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-50', 'text-emerald-900', 'shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]', 'text-amber-800');
+                if(btn.id !== 'btn-laporan') {
+                    btn.classList.add('text-emerald-100');
+                    btn.classList.remove('text-emerald-900');
+                } else {
+                    btn.classList.add('text-amber-200');
+                    btn.classList.remove('text-amber-800');
+                }
+            });
+            
+            document.getElementById(tabId).classList.add('active');
+            let activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('text-emerald-100', 'text-amber-200');
+            
+            if(tabId === 'laporan') {
+                 activeBtn.classList.add('bg-white', 'text-amber-800', 'shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]');
+            } else {
+                 activeBtn.classList.add('bg-slate-50', 'text-emerald-900', 'shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]');
+            }
+        }
+
+        // Tukar Tab Soalan A / B
+        function switchSoalan(part) {
+            document.querySelectorAll('.soalan-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.soalan-tab').forEach(btn => {
+                btn.classList.remove('bg-emerald-600', 'text-white', 'shadow');
+                btn.classList.add('text-slate-500', 'bg-transparent');
+            });
+
+            document.getElementById('soalan-' + part).classList.remove('hidden');
+            document.getElementById('btn-soalan-' + part).classList.remove('text-slate-500', 'bg-transparent');
+            document.getElementById('btn-soalan-' + part).classList.add('bg-emerald-600', 'text-white', 'shadow');
+        }
+
+        // Sidebar Navigation within Report Tab
+        function showReport(reportId) {
+            // Hide all contents
+            document.querySelectorAll('.report-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            // Reset nav buttons
+            document.querySelectorAll('.report-nav-btn').forEach(el => {
+                el.classList.remove('active', 'bg-slate-100');
+            });
+            
+            // Show selected content
+            document.getElementById(reportId).classList.add('active');
+            // Highlight button
+            document.getElementById('nav-' + reportId).classList.add('active');
+            
+            // Scroll logic for mobile container if needed
+            const navContainer = document.getElementById('report-nav-container');
+            const activeBtn = document.getElementById('nav-' + reportId);
+            if(window.innerWidth < 768) {
+                // simple scroll alignment for horizontal mobile nav
+                navContainer.scrollLeft = activeBtn.offsetLeft - 20;
+            }
+        }
+
+        // Tab 3: Render Objektif
+        function renderObjektif() {
+            let html = '';
+            objektifData.forEach(q => {
+                let optsHtmlRumi = '';
+                let optsHtmlJawi = '';
+                for (let k in q.optsRumi) {
+                    optsHtmlRumi += `
+                        <button onclick="checkAnswer(${q.id}, '${k}')" id="btn-opt-${q.id}-${k}" class="w-full text-left p-3 rounded-lg border border-slate-200 bg-white hover:bg-emerald-50 hover:border-emerald-400 hover:shadow-sm text-xs sm:text-sm transition-all flex items-start gap-2">
+                            <span class="font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded text-[10px] uppercase mt-0.5 shrink-0">${k}</span> 
+                            <span>${q.optsRumi[k]}</span>
+                        </button>`;
+                }
+                for (let k in q.optsJawi) {
+                    optsHtmlJawi += `
+                        <button onclick="checkAnswer(${q.id}, '${k}')" id="btn-opt-jawi-${q.id}-${k}" class="w-full text-right p-3 rounded-lg border border-slate-200 bg-white hover:bg-emerald-50 hover:border-emerald-400 hover:shadow-sm text-sm sm:text-base font-jawi transition-all flex justify-end gap-2" dir="rtl">
+                            <span>${q.optsJawi[k]}</span>
+                            <span class="font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded text-[10px] uppercase mt-1 shrink-0 font-sans">${k}</span> 
+                        </button>`;
+                }
+
+                html += `
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-3 mb-4">
+                        <span class="bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-bold text-[11px] px-3 py-1 rounded shadow-sm">Soalan ${q.id}</span>
+                        <div class="flex flex-col items-end">
+                            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider lang-rumi">Format: Objektif</span>
+                            <span class="text-[10px] text-emerald-600 font-mono font-bold">SP ${q.sp}</span>
+                        </div>
+                    </div>
+                    <p class="font-bold text-sm text-slate-700 mb-4 lang-rumi leading-relaxed flex gap-2"><i class="fa-solid fa-circle-question text-emerald-400 mt-1"></i> ${q.qRumi}</p>
+                    <p class="font-jawi text-slate-700 mb-4 lang-jawi font-bold text-right leading-relaxed flex justify-end gap-2" dir="rtl">${q.qJawi} <i class="fa-solid fa-circle-question text-emerald-400 mt-1"></i></p>
+                    
+                    <div class="grid grid-cols-1 gap-2.5 lang-rumi">${optsHtmlRumi}</div>
+                    <div class="grid grid-cols-1 gap-2.5 lang-jawi">${optsHtmlJawi}</div>
+
+                    <div id="feedback-${q.id}" class="mt-4 p-3 rounded-lg text-xs hidden border transition-all"></div>
+                    
+                    <!-- Analisis & Konstruk (Dinilai dari analisisDataObjektif) -->
+                    ${generateAnalysisHtml('obj', q.id)}
+                </div>`;
+            });
+            document.getElementById('objektif-container').innerHTML = html;
+        }
+
+        function checkAnswer(qId, selected) {
+            const q = objektifData.find(x => x.id === qId);
+            const fb = document.getElementById(`feedback-${qId}`);
+            fb.classList.remove('hidden', 'bg-red-50', 'text-red-700', 'border-red-200', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+            
+            // Visual feedback on buttons
+            document.querySelectorAll(`[id^="btn-opt-${qId}-"], [id^="btn-opt-jawi-${qId}-"]`).forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-emerald-500', 'ring-red-500');
+                if(btn.id.includes(`-${selected}`)) {
+                    btn.classList.add('ring-2', q.ans === selected ? 'ring-emerald-500' : 'ring-red-500');
+                }
+            });
+            
+            if (q.ans === selected) {
+                fb.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+                fb.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5 text-emerald-500 text-sm"></i> <strong class="uppercase tracking-wider">Tepat!</strong> <span class="block mt-1">${q.reason}</span>`;
+            } else {
+                fb.classList.add('bg-red-50', 'text-red-700', 'border-red-200');
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1.5 text-red-500 text-sm"></i> <strong class="uppercase tracking-wider">Kurang Tepat.</strong> <span class="block mt-1">Jawapan sebenar: <strong>${q.ans}</strong>. ${q.reason}</span>`;
+            }
+        }
+
+        // Tab 3: Render Esei
+        function renderEsei() {
+            let html = '';
+            eseiData.forEach(e => {
+                html += `
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4 hover:shadow-md transition duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-16 h-16 bg-amber-50 rounded-bl-full -z-0"></div>
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-3 relative z-10">
+                        <span class="bg-gradient-to-r from-red-500 to-rose-400 text-white font-black text-xs px-3 py-1 rounded shadow-sm">S${e.id} (4 Markah)</span>
+                        <div class="flex flex-col items-end">
+                            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Format: Esei KBAT</span>
+                            <span class="text-[10px] text-red-500 font-mono font-bold">SP ${e.sp}</span>
+                        </div>
+                    </div>
+                    
+                    ${e.stimulus ? `<div class="mb-4 text-center bg-slate-50 p-2 sm:p-4 rounded-xl border border-slate-200 shadow-inner"><img src="${e.stimulus}" alt="Stimulus S${e.id}" class="mx-auto rounded-lg shadow-sm border border-slate-200 max-h-64 object-contain"></div>` : ''}
+                    
+                    <p class="text-sm font-bold text-slate-700 lang-rumi leading-relaxed flex gap-2"><i class="fa-solid fa-feather text-amber-500 mt-1"></i> ${e.qRumi}</p>
+                    <p class="font-jawi text-slate-700 lang-jawi font-bold leading-relaxed text-right flex justify-end gap-2" dir="rtl">${e.qJawi} <i class="fa-solid fa-feather text-amber-500 mt-2"></i></p>
+                    
+                    <div class="pt-4 mt-2 border-t border-slate-100 flex flex-wrap gap-2">
+                        <button onclick="toggleEseiAns(${e.id})" class="bg-indigo-50 hover:bg-indigo-600 hover:text-white text-indigo-700 font-bold text-xs px-4 py-2 rounded-lg border border-indigo-200 transition-all duration-300 shadow-sm flex items-center gap-2 group">
+                            <i class="fa-solid fa-eye group-hover:scale-110 transition-transform"></i> Skema Esei
+                        </button>
+                        <button onclick="toggleAnalysis('subj-${e.id}')" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 bg-indigo-50 px-3 py-1.5 rounded-lg transition-colors border border-transparent">
+                            <i class="fa-solid fa-microscope"></i> Papar Analisis & Konstruk
+                        </button>
+                    </div>
+                    
+                    <div id="esei-ans-${e.id}" class="hidden mt-4 p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-600 shadow-inner">
+                        <div class="lang-rumi whitespace-pre-line leading-relaxed">${e.ansRumi}</div>
+                        <div class="lang-jawi whitespace-pre-line font-jawi text-right leading-relaxed" dir="rtl">${e.ansJawi}</div>
+                    </div>
+                    
+                    ${generateAnalysisHtml('subj', e.id)}
+                </div>`;
+            });
+            document.getElementById('esei-container').innerHTML = html;
+        }
+
+        function toggleEseiAns(id) {
+            const el = document.getElementById(`esei-ans-${id}`);
+            el.classList.toggle('hidden');
+        }
+
+        // Tab 4: Render Skema Ringkas
+        function renderSkemaRingkas() {
+            let html = '';
+            rubricData.forEach(r => {
+                html += `
+                <div class="border border-slate-200 rounded-xl overflow-hidden hover:border-indigo-300 transition-all bg-white shadow-sm hover:shadow">
+                    <button onclick="toggleRubric(${r.id})" class="w-full text-left p-4 flex justify-between items-center bg-slate-50 hover:bg-indigo-50/30 transition-colors">
+                        <span class="font-black text-slate-700 text-sm lang-rumi uppercase tracking-wider">${r.tRumi}</span>
+                        <span class="font-jawi font-bold text-slate-700 text-sm lang-jawi" dir="rtl">${r.tJawi}</span>
+                        <i id="icon-rubric-${r.id}" class="fa-solid fa-chevron-down text-indigo-400 bg-white p-1 rounded-full shadow-sm transition-transform duration-300"></i>
+                    </button>
+                    <div id="body-rubric-${r.id}" class="hidden p-5 bg-white border-t border-slate-100 text-xs sm:text-sm">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 bg-emerald-50/50 border border-emerald-100 rounded-xl">
+                                <strong class="text-emerald-800 text-[10px] uppercase tracking-widest block mb-1.5 flex items-center gap-1.5"><i class="fa-solid fa-cube"></i> Dimensi Fakta (2.0m)</strong>
+                                <span class="text-emerald-950 font-medium">${r.f}</span>
+                            </div>
+                            <div class="p-4 bg-blue-50/50 border border-blue-100 rounded-xl">
+                                <strong class="text-blue-800 text-[10px] uppercase tracking-widest block mb-1.5 flex items-center gap-1.5"><i class="fa-solid fa-cubes"></i> Dimensi Huraian (2.0m)</strong>
+                                <span class="text-blue-950 font-medium">${r.h}</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-4 bg-red-50/50 border border-red-100 rounded-xl">
+                            <strong class="text-red-800 text-[10px] uppercase tracking-widest block mb-1.5 flex items-center gap-1.5"><i class="fa-solid fa-skull-crossbones"></i> Perangkap Jawapan (Error Alert)</strong>
+                            <span class="text-red-950 font-medium">${r.err}</span>
+                        </div>
+                    </div>
+                </div>`;
+            });
+            document.getElementById('rubric-accordion-container').innerHTML = html;
+        }
+
+        function toggleRubric(id) {
+            document.getElementById(`body-rubric-${id}`).classList.toggle('hidden');
+            document.getElementById(`icon-rubric-${id}`).classList.toggle('rotate-180');
+        }
+
+        // --- NEW TAB 5 RENDERS ---
+
+        // Report 1: Analisis Khas Instrumen (Bahagian A & B)
+        function renderAnalisisInstrumen() {
+            let htmlObj = '';
+            analisisDataObjektif.forEach(d => {
+                htmlObj += `
+                <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm hover:border-emerald-300 transition-colors">
+                    <div class="bg-slate-50 border-b border-slate-200 px-4 py-2 flex justify-between items-center">
+                        <span class="font-bold text-slate-700 text-sm">Soalan ${d.id}</span>
+                        <div class="flex gap-2">
+                            <span class="bg-slate-200 text-slate-600 text-[9px] px-2 py-0.5 rounded uppercase font-bold">${d.sp}</span>
+                            <span class="bg-emerald-100 text-emerald-700 text-[9px] px-2 py-0.5 rounded uppercase font-bold">${d.kognitif}</span>
+                        </div>
+                    </div>
+                    <div class="p-4 text-xs sm:text-sm space-y-3">
+                        <div><strong class="text-slate-500 block mb-0.5 text-[10px] uppercase tracking-wider">Justifikasi Konstruk</strong> <span class="text-slate-800">${d.konstruk}</span></div>
+                        <div><strong class="text-slate-500 block mb-0.5 text-[10px] uppercase tracking-wider">Keunikan Item</strong> <span class="text-slate-800">${d.unik}</span></div>
+                        <div class="p-3 bg-red-50 border border-red-100 rounded-lg">
+                            <strong class="text-red-700 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-triangle-exclamation"></i> Error Alert</strong>
+                            <span class="text-red-900">${d.alert}</span>
+                        </div>
+                        <div class="p-3 bg-blue-50 border border-blue-100 rounded-lg">
+                            <strong class="text-blue-700 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-lightbulb"></i> Intervensi Pedagogi</strong>
+                            <span class="text-blue-900">${d.intervensi}</span>
+                        </div>
+                    </div>
+                </div>`;
+            });
+            document.getElementById('analisis-objektif-container').innerHTML = htmlObj;
+
+            let htmlSubj = '';
+            analisisDataSubjektif.forEach(d => {
+                htmlSubj += `
+                <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm hover:border-amber-300 transition-colors">
+                    <div class="bg-slate-50 border-b border-slate-200 px-4 py-2 flex justify-between items-center">
+                        <span class="font-bold text-slate-700 text-sm">Soalan ${d.id} <span class="font-normal text-slate-500 text-xs ml-1">(${d.format})</span></span>
+                        <span class="bg-amber-100 text-amber-700 text-[9px] px-2 py-0.5 rounded uppercase font-bold">${d.kognitif}</span>
+                    </div>
+                    <div class="p-4 text-xs sm:text-sm space-y-3">
+                        <div><strong class="text-slate-500 block mb-0.5 text-[10px] uppercase tracking-wider">Analisis Penyelesaian Item</strong> <span class="text-slate-800 leading-relaxed block">${d.analisis}</span></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
+                            <div class="p-3 bg-red-50 border border-red-100 rounded-lg">
+                                <strong class="text-red-700 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-triangle-exclamation"></i> Error Alert Guru</strong>
+                                <span class="text-red-900">${d.alert}</span>
+                            </div>
+                            <div class="p-3 bg-emerald-50 border border-emerald-100 rounded-lg">
+                                <strong class="text-emerald-700 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-person-chalkboard"></i> Pelan Tindakan</strong>
+                                <span class="text-emerald-900">${d.intervensi}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            });
+            document.getElementById('analisis-subjektif-container').innerHTML = htmlSubj;
+        }
+
+        // Report 2: Rubrik Analitik Mikro Detail
+        function renderRubrikMikroReport() {
+            let html = '';
+            rubrikMikroData.forEach((r, idx) => {
+                html += `
+                <div class="border border-indigo-200 rounded-xl overflow-hidden shadow-sm">
+                    <div class="bg-indigo-600 text-white px-4 py-2.5 font-bold text-sm uppercase tracking-wider flex justify-between items-center">
+                        ${r.tRumi}
+                    </div>
+                    <div class="p-0 overflow-x-auto">
+                        <table class="w-full text-left text-xs sm:text-sm whitespace-nowrap min-w-[700px] styled-table m-0">
+                            <thead>
+                                <tr>
+                                    <th class="w-1/4">Dimensi Penilaian</th>
+                                    <th class="w-1/2">Deskriptor Kualitatif (Pecahan Markah)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="font-bold text-indigo-900 bg-indigo-50/30">1. Dimensi Fakta</td>
+                                    <td class="whitespace-normal leading-relaxed text-slate-700">${r.f}</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold text-indigo-900 bg-indigo-50/30">2. Huraian KBAT</td>
+                                    <td class="whitespace-normal leading-relaxed text-slate-700">${r.h}</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold text-indigo-900 bg-indigo-50/30">3. Impak/Nilai</td>
+                                    <td class="whitespace-normal leading-relaxed text-slate-700">${r.i}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>`;
+            });
+            document.getElementById('rubrik-mikro-container').innerHTML = html;
+        }
+
+        // Report 4: Rubrik Pembangunan (Formatif)
+        function renderRubrikPembangunan() {
+            let html = '';
+            rubrikPembangunanData.forEach(r => {
+                html += `
+                <div class="mb-8">
+                    <h4 class="font-bold text-teal-800 bg-teal-50 inline-block px-4 py-2 rounded-t-xl border border-teal-200 border-b-0">${r.tajuk}</h4>
+                    <div class="overflow-x-auto rounded-b-xl border border-teal-200 shadow-sm">
+                        <table class="w-full text-left text-xs whitespace-nowrap min-w-[800px] styled-table">
+                            <thead>
+                                <tr>
+                                    <th class="bg-slate-100 text-slate-600 w-1/4">Tahap 1: Permulaan</th>
+                                    <th class="bg-slate-200 text-slate-700 w-1/4">Tahap 2: Membangun</th>
+                                    <th class="bg-teal-100 text-teal-800 w-1/4">Tahap 3: Cemerlang</th>
+                                    <th class="bg-teal-200 text-teal-900 w-1/4">Tahap 4: Amat Cemerlang</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white">
+                                <tr>
+                                    <td class="whitespace-normal leading-relaxed border-r border-slate-100 align-top">
+                                        <div class="p-2 bg-red-50 text-red-800 rounded border border-red-100">${r.t1}</div>
+                                    </td>
+                                    <td class="whitespace-normal leading-relaxed border-r border-slate-100 align-top">
+                                        <div class="p-2 bg-orange-50 text-orange-800 rounded border border-orange-100">${r.t2}</div>
+                                    </td>
+                                    <td class="whitespace-normal leading-relaxed border-r border-slate-100 align-top">
+                                        <div class="p-2 bg-blue-50 text-blue-800 rounded border border-blue-100">${r.t3}</div>
+                                    </td>
+                                    <td class="whitespace-normal leading-relaxed border-r border-slate-100 align-top">
+                                        <div class="p-2 bg-emerald-50 text-emerald-800 rounded border border-emerald-100 font-medium shadow-sm">${r.t4}</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>`;
+            });
+            document.getElementById('rubrik-pembangunan-container').innerHTML = html;
+        }
+
+        // Report 6: Isu Semasa
+        function renderIsuSemasa() {
+            let html = '';
+            isuSemasaData.forEach((d, idx) => {
+                html += `
+                <div class="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow duration-300">
+                    <button onclick="toggleIsu(${idx})" class="w-full text-left p-4 flex justify-between items-center bg-slate-50 hover:bg-cyan-50/50 transition-colors">
+                        <div class="flex items-start gap-3">
+                            <span class="bg-cyan-100 text-cyan-700 font-bold w-6 h-6 flex items-center justify-center rounded-full text-xs shrink-0 mt-0.5">${idx + 1}</span>
+                            <span class="font-bold text-slate-800 text-sm">${d.isu}</span>
+                        </div>
+                        <i id="icon-isu-${idx}" class="fa-solid fa-chevron-down text-cyan-500 bg-white p-1 rounded-full shadow-sm transition-transform duration-300"></i>
+                    </button>
+                    <div id="body-isu-${idx}" class="hidden p-5 border-t border-slate-200 space-y-4">
+                        <div class="p-4 bg-red-50/50 border border-red-100 rounded-xl">
+                            <strong class="text-red-800 text-[10px] uppercase tracking-widest block mb-1.5 flex items-center gap-1.5"><i class="fa-solid fa-magnifying-glass"></i> Analisis Isu Semasa</strong>
+                            <p class="text-xs text-red-900/90 whitespace-pre-line leading-relaxed">${d.detailIsu}</p>
+                        </div>
+                        <div class="p-4 bg-emerald-50/50 border border-emerald-100 rounded-xl">
+                            <strong class="text-emerald-800 text-[10px] uppercase tracking-widest block mb-1.5 flex items-center gap-1.5"><i class="fa-solid fa-lightbulb"></i> Solusi Integratif Kit Pentaksiran</strong>
+                            <p class="text-xs text-emerald-900/90 whitespace-pre-line leading-relaxed"><strong class="text-emerald-950">${d.solusi}:</strong><br>${d.detailSolusi}</p>
+                        </div>
+                    </div>
+                </div>`;
+            });
+            document.getElementById('isu-container').innerHTML = html;
+        }
+
+        function toggleIsu(id) {
+            document.getElementById(`body-isu-${id}`).classList.toggle('hidden');
+            document.getElementById(`icon-isu-${id}`).classList.toggle('rotate-180');
+        }
+
+        function toggleLanguage() {
+            setLanguage(isJawiGlobal ? 'rumi' : 'jawi');
+        }
+
+        function setLanguage(lang) {
+            isJawiGlobal = (lang === 'jawi');
+            
+            // Update Global Nav Button
+            const btnText = document.getElementById('langText');
+            if (btnText) btnText.innerText = isJawiGlobal ? "Tukar Rumi" : "Mod Jawi (جاوي)";
+            
+            // Update Local Toggle Buttons (Instrumen Tab)
+            const btnRumiLocal = document.getElementById('btn-lang-rumi-local');
+            const btnJawiLocal = document.getElementById('btn-lang-jawi-local');
+            
+            if (btnRumiLocal && btnJawiLocal) {
+                if (isJawiGlobal) {
+                    btnRumiLocal.classList.remove('bg-indigo-600', 'text-white', 'shadow');
+                    btnRumiLocal.classList.add('bg-transparent', 'text-slate-500');
+                    btnRumiLocal.querySelector('span').classList.replace('bg-white', 'bg-transparent');
+                    btnRumiLocal.querySelector('span').classList.add('border', 'border-slate-400');
+                    
+                    btnJawiLocal.classList.remove('bg-transparent', 'text-slate-500');
+                    btnJawiLocal.classList.add('bg-indigo-600', 'text-white', 'shadow');
+                    btnJawiLocal.querySelector('span').classList.replace('bg-transparent', 'bg-white');
+                    btnJawiLocal.querySelector('span').classList.remove('border', 'border-slate-400');
+                } else {
+                    btnJawiLocal.classList.remove('bg-indigo-600', 'text-white', 'shadow');
+                    btnJawiLocal.classList.add('bg-transparent', 'text-slate-500');
+                    btnJawiLocal.querySelector('span').classList.replace('bg-white', 'bg-transparent');
+                    btnJawiLocal.querySelector('span').classList.add('border', 'border-slate-400');
+                    
+                    btnRumiLocal.classList.remove('bg-transparent', 'text-slate-500');
+                    btnRumiLocal.classList.add('bg-indigo-600', 'text-white', 'shadow');
+                    btnRumiLocal.querySelector('span').classList.replace('bg-transparent', 'bg-white');
+                    btnRumiLocal.querySelector('span').classList.remove('border', 'border-slate-400');
+                }
+            }
+            
+            // Toggle Content Visibility
+            document.querySelectorAll('.lang-rumi').forEach(el => { el.style.display = isJawiGlobal ? 'none' : 'block'; });
+            document.querySelectorAll('.lang-jawi').forEach(el => { el.style.display = isJawiGlobal ? 'block' : 'none'; });
+        }
+
+        // Generate Analysis HTML string based on ID and type (obj / subj)
+        function generateAnalysisHtml(type, id) {
+            let data, konstruk, alert, intervensi;
+            if (type === 'obj') {
+                data = analisisDataObjektif.find(a => a.id === id);
+                if(!data) return '';
+                konstruk = `<span class="bg-indigo-100 text-indigo-800 px-1.5 rounded mr-1 font-bold">${data.kognitif}</span> ${data.konstruk} <br><span class="text-[10px] text-slate-500 mt-1 block"><b>Unik:</b> ${data.unik}</span>`;
+                alert = data.alert;
+                intervensi = data.intervensi;
+            } else {
+                data = analisisDataSubjektif.find(a => a.id === id);
+                if(!data) return '';
+                konstruk = `<span class="bg-indigo-100 text-indigo-800 px-1.5 rounded mr-1 font-bold">${data.kognitif}</span> ${data.analisis}`;
+                alert = data.alert;
+                intervensi = data.intervensi;
+            }
+
+            return `
+            <div class="pt-3 mt-2 border-t border-slate-100 ${type === 'obj' ? '' : 'hidden'}" id="analysis-btn-container-${type}-${id}">
+                ${type === 'obj' ? `
+                <button onclick="toggleAnalysis('${type}-${id}')" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 bg-indigo-50 px-3 py-1.5 rounded-lg transition-colors border border-transparent">
+                    <i class="fa-solid fa-microscope"></i> Papar Analisis & Konstruk
+                </button>` : ''}
+            </div>
+            <div id="analysis-${type}-${id}" class="hidden mt-3 p-4 bg-gradient-to-br from-indigo-50 to-blue-50/50 rounded-xl border border-indigo-100 text-xs text-slate-700 space-y-2.5 shadow-inner transition-all">
+                <div class="flex flex-col sm:flex-row gap-1 sm:gap-2"><span class="font-bold text-indigo-800 w-24 shrink-0 bg-indigo-100/50 px-2 py-0.5 rounded">Konstruk:</span> <span class="leading-relaxed">${konstruk}</span></div>
+                <div class="flex flex-col sm:flex-row gap-1 sm:gap-2"><span class="font-bold text-red-700 w-24 shrink-0 bg-red-100/50 px-2 py-0.5 rounded">Error Alert:</span> <span class="text-red-800">${alert}</span></div>
+                <div class="flex flex-col sm:flex-row gap-1 sm:gap-2"><span class="font-bold text-emerald-700 w-24 shrink-0 bg-emerald-100/50 px-2 py-0.5 rounded">Intervensi:</span> <span class="text-emerald-800">${intervensi}</span></div>
+            </div>`;
+        }
+
+        function toggleAnalysis(targetId) {
+            const el = document.getElementById(`analysis-${targetId}`);
+            if(el) {
+                el.classList.toggle('hidden');
+            }
+        }
+
+        // Image Modal Functions
+        function openModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modalImg.src = imageSrc;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
